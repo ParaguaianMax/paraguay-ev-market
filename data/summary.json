@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-17T16:06:02-03:00",
+ "generated": "2026-12-02T10:04:31-03:00",
  "cutoff": "2026-10",
  "conditions": {
   "nuevo": {
@@ -599,12 +599,12 @@
  },
  "chargers": {
   "public": {
-   "sites": 62,
-   "plugs": 123,
+   "sites": 63,
+   "plugs": 125,
    "types": {
-    "CCS": 79,
+    "CCS": 80,
     "CHAdeMO": 26,
-    "GBT": 18
+    "GBT": 19
    }
   }
  },
