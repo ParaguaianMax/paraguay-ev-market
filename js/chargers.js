@@ -960,6 +960,149 @@
   // the popup line stay behind SHOW_APP.
   const SHOW_APP_CHARTS = true;
 
+  // Official store or website links, keyed by the exact `app` column value.
+  // ios / android = store pages; web = official site when there is no store app.
+  const APP_LINKS = {
+    "EverGo": {
+      ios: "https://apps.apple.com/app/id6753317259",
+      android: "https://play.google.com/store/apps/details?id=com.evergo.app",
+    },
+    "Energia Actual": {
+      ios: "https://apps.apple.com/app/id6757926968",
+      android: "https://play.google.com/store/apps/details?id=br.com.voltbras.energiaactual",
+    },
+    "TriCharge": {
+      web: "https://tricharge.com.br/",
+    },
+    "ChargerPro": {
+      ios: "https://apps.apple.com/app/id6743251067",
+      android: "https://play.google.com/store/apps/details?id=com.chargerpro.app",
+    },
+    "AG Power": {
+      ios: "https://apps.apple.com/app/id6746204096",
+      android: "https://play.google.com/store/apps/details?id=com.agpower.app",
+    },
+  };
+  const APP_NONE = "__none__";
+
+  const appDetailState = { el: null, chartEl: null, keysEl: null, rows: null, key: null, lastFocus: null, bound: false };
+
+  function appNetworkStats(rows, key) {
+    const none = key === APP_NONE;
+    const subset = (rows || []).filter((r) => (none ? !appOf(r) : appOf(r) === key));
+    const counts = {};
+    subset.forEach((r) => {
+      const k = operatorKey(r.operator);
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    return Object.keys(counts)
+      .map((k) => ({ key: k, name: operatorLabel(k), sites: counts[k] }))
+      .sort((a, b) => networkTailRank(a.key) - networkTailRank(b.key) || b.sites - a.sites || a.name.localeCompare(b.name));
+  }
+
+  function bindAppDetailOnce() {
+    if (appDetailState.bound) return;
+    appDetailState.bound = true;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAppDetail();
+    });
+    document.addEventListener("pointerdown", (e) => {
+      const box = appDetailState.el;
+      if (!box || box.hidden) return;
+      if (box.contains(e.target)) return;
+      if (appDetailState.chartEl && appDetailState.chartEl.contains(e.target)) return;
+      if (appDetailState.keysEl && appDetailState.keysEl.contains(e.target)) return;
+      closeAppDetail();
+    });
+  }
+
+  function closeAppDetail() {
+    const box = appDetailState.el;
+    if (!box || box.hidden) {
+      appDetailState.key = null;
+      return;
+    }
+    box.hidden = true;
+    box.innerHTML = "";
+    appDetailState.key = null;
+    const f = appDetailState.lastFocus;
+    appDetailState.lastFocus = null;
+    if (f && typeof f.focus === "function") {
+      try { f.focus(); } catch (e) {}
+    }
+  }
+
+  function appLinkButtons(key) {
+    const links = APP_LINKS[key];
+    if (!links) return "";
+    const items = [];
+    if (links.ios) items.push('<a href="' + escapeHtml(links.ios) + '" target="_blank" rel="noopener noreferrer">App Store</a>');
+    if (links.android) items.push('<a href="' + escapeHtml(links.android) + '" target="_blank" rel="noopener noreferrer">Google Play</a>');
+    if (links.web) items.push('<a href="' + escapeHtml(links.web) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(PYEV.t("app_website")) + "</a>");
+    if (!items.length) return "";
+    return '<div class="app-detail-links-label">' + escapeHtml(PYEV.t("app_download")) + "</div>" +
+      '<div class="app-detail-links">' + items.join("") + "</div>";
+  }
+
+  function fillAppDetail(rows, key) {
+    const box = appDetailState.el;
+    if (!box) return;
+    const none = key === APP_NONE;
+    const title = none ? PYEV.t("app_other") : key;
+    const subsetN = (rows || []).filter((r) => (none ? !appOf(r) : appOf(r) === key)).length;
+    const unit = subsetN === 1 ? PYEV.t("unit_sites_one") : PYEV.t("unit_sites");
+    const nets = appNetworkStats(rows, key);
+    const netTitle = none ? PYEV.t("carga_apps_networks_none") : PYEV.t("carga_apps_networks");
+    const list = nets.map((n) =>
+      "<li><span>" + escapeHtml(n.name) + "</span><span>" + n.sites + "</span></li>"
+    ).join("");
+    box.innerHTML =
+      '<button type="button" class="app-detail-close" aria-label="' + escapeHtml(PYEV.t("app_detail_close")) + '">\u00d7</button>' +
+      '<h3 id="app-detail-title">' + escapeHtml(title) + "</h3>" +
+      '<p class="app-detail-n"><b>' + subsetN + "</b> " + escapeHtml(unit) + "</p>" +
+      "<h4>" + escapeHtml(netTitle) + "</h4>" +
+      '<ul class="app-detail-nets">' + list + "</ul>" +
+      (none ? "" : appLinkButtons(key));
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-labelledby", "app-detail-title");
+    const closeBtn = box.querySelector(".app-detail-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeAppDetail);
+  }
+
+  function openAppDetail(detailEl, chartEl, keysEl, rows, key, fromEl) {
+    if (!detailEl || !key) return;
+    bindAppDetailOnce();
+    appDetailState.el = detailEl;
+    appDetailState.chartEl = chartEl;
+    appDetailState.keysEl = keysEl;
+    appDetailState.rows = rows;
+    if (!detailEl.hidden && appDetailState.key === key) {
+      closeAppDetail();
+      return;
+    }
+    if (detailEl.hidden) appDetailState.lastFocus = fromEl || document.activeElement;
+    appDetailState.key = key;
+    fillAppDetail(rows, key);
+    detailEl.hidden = false;
+    const closeBtn = detailEl.querySelector(".app-detail-close");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function renderAppKeys(keysEl, stats, detailEl, chartEl, rows) {
+    if (!keysEl) return;
+    keysEl.innerHTML = stats.map((s) => {
+      const key = s.other ? APP_NONE : s.name;
+      const label = s.name + " (" + s.sites + ")";
+      return '<button type="button" data-app-key="' + escapeHtml(key) + '">' + escapeHtml(label) + "</button>";
+    }).join("");
+    keysEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openAppDetail(detailEl, chartEl, keysEl, rows, btn.getAttribute("data-app-key"), btn);
+      });
+    });
+  }
+
+
   function appOf(row) {
     return String((row && row.app) || "").trim();
   }
@@ -986,21 +1129,25 @@
     return out;
   }
 
-  function renderAppSites(el, rows) {
+  function renderAppSites(el, rows, detailEl) {
     if (!el) return;
     if (!global.Plotly) {
       el.innerHTML = '<div class="status">' + (PYEV.t("loading") || "…") + "</div>";
       return;
     }
     const stats = appStats(rows);
+    const keysEl = document.getElementById("app-chart-keys");
     if (!stats.length) {
       emptyChart(el);
+      if (keysEl) keysEl.innerHTML = "";
+      closeAppDetail();
       return;
     }
     const th = chartTheme();
     const phone = window.innerWidth < 640;
     const names = stats.map((s) => s.name);
     const vals = stats.map((s) => s.sites);
+    const keys = stats.map((s) => (s.other ? APP_NONE : s.name));
     const maxV = vals.reduce((m, v) => Math.max(m, v), 0);
     const label = PYEV.t("carga_sites_axis");
     const green = th.dark ? "#2fc46a" : "#0f7a3a";
@@ -1010,6 +1157,7 @@
       name: label,
       x: names,
       y: vals,
+      customdata: keys,
       text: vals.map(String),
       textposition: "outside",
       cliponaxis: false,
@@ -1021,15 +1169,16 @@
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
       font: { family: 'Public Sans, "Helvetica Neue", system-ui, sans-serif', color: th.text, size: 12 },
-      bargap: 0.4,
+      bargap: 0.35,
       showlegend: false,
       height: phone ? 280 : 340,
-      margin: { t: 24, r: phone ? 12 : 24, b: 36, l: phone ? 8 : 12 },
+      margin: { t: 24, r: phone ? 12 : 24, b: phone ? 64 : 48, l: phone ? 8 : 12 },
       xaxis: {
         gridcolor: "rgba(0,0,0,0)",
         zeroline: false,
         linecolor: th.grid,
         tickfont: { size: phone ? 10 : 12, color: th.text },
+        tickangle: phone ? -30 : 0,
         automargin: true,
         fixedrange: true,
       },
@@ -1046,6 +1195,7 @@
         fixedrange: true,
       },
       hovermode: "closest",
+      clickmode: "event",
       hoverlabel: {
         bgcolor: th.dark ? "#1b1b19" : "#ffffff",
         bordercolor: th.grid,
@@ -1053,7 +1203,28 @@
       },
     };
     resetChart(el);
-    Plotly.newPlot(el, [trace], layout, { responsive: false, displayModeBar: false });
+    const plotted = Plotly.newPlot(el, [trace], layout, { responsive: false, displayModeBar: false });
+    Promise.resolve(plotted).then(function () {
+      el.on("plotly_click", function (ev) {
+        const pt = ev && ev.points && ev.points[0];
+        if (!pt) return;
+        let key = pt.customdata;
+        if (Array.isArray(key)) key = key[0];
+        openAppDetail(detailEl, el, keysEl, rows, key, el);
+      });
+    });
+    renderAppKeys(keysEl, stats, detailEl, el, rows);
+    if (detailEl) {
+      appDetailState.el = detailEl;
+      appDetailState.chartEl = el;
+      appDetailState.keysEl = keysEl;
+      appDetailState.rows = rows;
+      if (!detailEl.hidden && appDetailState.key) {
+        const still = keys.indexOf(appDetailState.key) >= 0;
+        if (still) fillAppDetail(rows, appDetailState.key);
+        else closeAppDetail();
+      }
+    }
   }
 
   function renderConnectorChart(el, rows) {
@@ -1672,6 +1843,8 @@
     filterByApp,
     appStats,
     renderAppSites,
+    APP_LINKS,
+    closeAppDetail,
     countByInOrder,
     updateLanguage,
     localizeValue,
