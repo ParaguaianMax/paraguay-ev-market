@@ -1032,16 +1032,39 @@
     }
   }
 
+  function badgeLang() {
+    const l = (global.PYEV && PYEV.language && PYEV.language()) || "es";
+    return l === "pt" || l === "en" ? l : "es";
+  }
+
+  function resolveBadgeUrl(file) {
+    const inPages =
+      /\/pages\//.test(location.pathname) ||
+      location.pathname.endsWith("/chargers.html");
+    return (inPages ? "../img/badges/" : "img/badges/") + file;
+  }
+
+  function appBadge(href, file, alt, kind) {
+    const lang = badgeLang();
+    const cls = kind === "play" ? "app-badge app-badge-play app-badge-play-" + lang : "app-badge app-badge-ios";
+    return '<a class="app-badge-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' +
+      '<img class="' + cls + '" src="' + escapeHtml(resolveBadgeUrl(file)) + '" alt="' + escapeHtml(alt) + '" /></a>';
+  }
+
   function appLinkButtons(key) {
     const links = APP_LINKS[key];
     if (!links) return "";
+    const lang = badgeLang();
     const items = [];
-    if (links.ios) items.push('<a href="' + escapeHtml(links.ios) + '" target="_blank" rel="noopener noreferrer">App Store</a>');
-    if (links.android) items.push('<a href="' + escapeHtml(links.android) + '" target="_blank" rel="noopener noreferrer">Google Play</a>');
-    if (links.web) items.push('<a href="' + escapeHtml(links.web) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(PYEV.t("app_website")) + "</a>");
+    if (links.ios) items.push(appBadge(links.ios, "app-store-" + lang + ".svg", PYEV.t("app_badge_ios"), "ios"));
+    if (links.android) items.push(appBadge(links.android, "google-play-" + lang + ".png", PYEV.t("app_badge_android"), "play"));
+    if (links.web) {
+      items.push('<a class="app-web-link" href="' + escapeHtml(links.web) + '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(PYEV.t("app_website")) + "</a>");
+    }
     if (!items.length) return "";
-    return '<div class="app-detail-links-label">' + escapeHtml(PYEV.t("app_download")) + "</div>" +
-      '<div class="app-detail-links">' + items.join("") + "</div>";
+    return '<div class="app-detail-links' + (links.web && !links.ios && !links.android ? " is-web-only" : "") + '">' +
+      items.join("") + "</div>";
   }
 
   function fillAppDetail(rows, key) {

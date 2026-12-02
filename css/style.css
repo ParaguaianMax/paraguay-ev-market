@@ -1486,18 +1486,44 @@ table.data td.conn-cell { white-space: nowrap; font-variant-numeric: tabular-num
   font-size: 0.92rem;
 }
 .app-detail-nets li:first-child { border-top: 0; }
-.app-detail-links-label {
-  margin: 0.9rem 0 0.35rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--muted);
-}
 .app-detail-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.55rem;
+  align-items: center;
+  gap: 10px;
+  margin: 0.9rem 0 0;
 }
-.app-detail-links a {
+.app-badge-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+}
+.app-badge-link:hover {
+  border: 0;
+  background: transparent;
+  text-decoration: none;
+}
+.app-badge-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.app-badge {
+  display: block;
+  width: auto;
+  border: 0;
+}
+.app-badge-ios { height: 40px; }
+/* Official Google PNGs include padding. Heights are set so the black
+   badge itself is 40px, matching the App Store badge. EN has more
+   padding (45px on a 250px canvas) than ES/PT (33px). */
+.app-badge-play-en { height: 62.5px; }
+.app-badge-play-es,
+.app-badge-play-pt { height: 54.35px; }
+.app-web-link {
   display: inline-block;
   padding: 0.35rem 0.7rem;
   border: 1px solid var(--line);
@@ -1507,10 +1533,16 @@ table.data td.conn-cell { white-space: nowrap; font-variant-numeric: tabular-num
   color: var(--text);
   background: var(--surface-2);
 }
-.app-detail-links a:hover {
+.app-web-link:hover {
   border-color: var(--accent);
   color: var(--accent);
   text-decoration: none;
+}
+/* Black official badges need a light ground in dark mode. */
+[data-theme="dark"] .app-detail-links:not(.is-web-only) {
+  display: inline-flex;
+  background: #f5f4f1;
+  padding: 10px;
 }
 
 #apps-section:has(.app-detail:not([hidden])) .chart-readout { display: none; }
