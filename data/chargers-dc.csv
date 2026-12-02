@@ -1,5 +1,5 @@
 id,name,url,status,access,departamento,ciudad,lat,lon,operator,app,n_dc_plugs,connectors_dc,kw_max,power_band,kw_source,custo,custo_fonte,gbt_adaptador
-623158,Audi - Prestigio Group S.A.,https://www.plugshare.com/location/623158,em manutenção,restrito,Alto Paraná,CDE,-25.497200,-54.634167,Audi,,1,CCS2×1,25,abaixo de 50 kW,inferido (nome/desc),desconhecido,,no
+623158,Prestigio CDE - Solo Grupo Diesa,https://www.plugshare.com/location/623158,em manutenção,restrito,Alto Paraná,CDE,-25.497200,-54.634167,Diesa,Energia Actual,2,"CCS2×1, GB/T DC×1",60,50–99 kW,Energia Actual (ficha) 2026-12-02,desconhecido,,no
 1913002,BYD Solfrio SA Clientes (Coming Soon),https://www.plugshare.com/location/1913002,ativo,restrito,Alto Paraná,CDE,-25.504129,-54.637637,BYD,,2,"CCS2×1, GB/T DC×1",60,50–99 kW,estimado (check-ins),desconhecido,,no
 582737,Diesa Ciudad Del Este,https://www.plugshare.com/location/582737,ativo (restrito),restrito,Alto Paraná,CDE,-25.500028,-54.663049,Diesa,,1,GB/T DC×1,60,50–99 kW,PlugShare (outlet) 2026-11-09,Gratuito,PlugShare (pagamento) 2026-10-14,no
 1757000,Evergo Biggie San Jose,https://www.plugshare.com/location/1757000,ativo,público,Alto Paraná,CDE,-25.511043,-54.658117,Evergo,EverGo,2,CCS2×2,21,abaixo de 50 kW,estimado (check-ins),1.950 Gs/kWh (IVA incluido),Max 2026-11-17,no
