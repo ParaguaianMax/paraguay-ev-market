@@ -91,7 +91,7 @@
   }
 
   // Operator values that are not a real network (unknown, none, private home).
-  const PLACEHOLDER_OPERATORS = ["não informado", "sem rede", "residencial / privado", "—", ""];
+  const PLACEHOLDER_OPERATORS = ["não informado", "não identificada", "sem rede", "residencial / privado", "—", ""];
 
   // Carga page-level access mode. "public" = access "público" AND status
   // "ativo" (open and working); "all" = the whole inventory. Every status value
@@ -332,6 +332,7 @@
     "residencial/privado": "private",
     "residencial / privado": "private",
     "não informado": "unknown_operator",
+    "não identificada": "unknown_operator",
     "sem rede": "no_network",
   };
 
@@ -625,7 +626,7 @@
     const k = String(key == null ? "" : key).trim();
     if (k === "__other__") return 2;
     if (PLACEHOLDER_OPERATORS.indexOf(k) >= 0) return 1;
-    if (/^(sin red|sem rede|no informado|não informado|nao informado|residencial)/i.test(k)) return 1;
+    if (/^(sin red|sem rede|no informado|não informado|nao informado|não identificad|nao identificad|residencial)/i.test(k)) return 1;
     return 0;
   }
 
@@ -1158,7 +1159,7 @@
   const HISTORY_TICKS = { phone: "M6", wide: "M3" };
   const HISTORY_TOP_NETWORKS = 5;
   const OTHER_NET = "__other__";
-  const NO_NETWORK_RE = /^(sin red|sem rede|no informado|não informado|nao informado)/i;
+  const NO_NETWORK_RE = /^(sin red|sem rede|no informado|não informado|nao informado|não identificad|nao identificad)/i;
   function historyNetName(name) {
     return name === OTHER_NET ? PYEV.t("history_other_networks") : name;
   }
