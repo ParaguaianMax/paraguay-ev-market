@@ -956,6 +956,9 @@
   // Temporarily off until every charger has an app (Max, 2026-10-20). Hides
   // the map App filter, the App part of the popup and the "Por app" section.
   const SHOW_APP = false;
+  // The app charts (column chart on Carga) have their own flag; the filter and
+  // the popup line stay behind SHOW_APP.
+  const SHOW_APP_CHARTS = true;
 
   function appOf(row) {
     return String((row && row.app) || "").trim();
@@ -972,16 +975,14 @@
     return (rows || []).filter((r) => appOf(r) === app);
   }
 
-  const APP_TOP = 5;
-  /** Points per app: top APP_TOP apps, then one "Otras" bar (other apps + no app), always last. */
+  /** Locations per app, largest first, then one "no app recorded" column, always last. */
   function appStats(rows) {
     const counts = {};
     (rows || []).forEach((r) => { const a = appOf(r); if (a) counts[a] = (counts[a] || 0) + 1; });
     const ranked = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
-    const top = ranked.slice(0, APP_TOP);
-    const other = (rows || []).length - top.reduce((s, a) => s + counts[a], 0);
-    const out = top.map((a) => ({ name: a, sites: counts[a] }));
-    if (other > 0) out.push({ name: PYEV.t("app_other"), sites: other, other: true });
+    const out = ranked.map((a) => ({ name: a, sites: counts[a] }));
+    const none = (rows || []).length - ranked.reduce((s, a) => s + counts[a], 0);
+    if (none > 0) out.push({ name: PYEV.t("app_other"), sites: none, other: true });
     return out;
   }
 
@@ -991,7 +992,7 @@
       el.innerHTML = '<div class="status">' + (PYEV.t("loading") || "…") + "</div>";
       return;
     }
-    const stats = appStats(rows).reverse();
+    const stats = appStats(rows);
     if (!stats.length) {
       emptyChart(el);
       return;
@@ -1006,42 +1007,43 @@
     const trace = {
       type: "bar",
       meta: unitMeta("sites"),
-      orientation: "h",
       name: label,
-      y: names,
-      x: vals,
+      x: names,
+      y: vals,
       text: vals.map(String),
       textposition: "outside",
       cliponaxis: false,
       textfont: { size: 11, color: th.muted },
       marker: { color: stats.map((s) => (s.other ? th.muted : green)), line: { width: 0 } },
-      hovertemplate: "<b>%{y}</b><br>" + label + ": %{x}<extra></extra>",
+      hovertemplate: "<b>%{x}</b><br>" + label + ": %{y}<extra></extra>",
     };
     const layout = {
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
       font: { family: 'Public Sans, "Helvetica Neue", system-ui, sans-serif', color: th.text, size: 12 },
-      bargap: 0.28,
+      bargap: 0.4,
       showlegend: false,
-      height: Math.max(phone ? 200 : 220, stats.length * (phone ? 28 : 32) + (phone ? 50 : 60)),
-      margin: { t: 12, r: phone ? 24 : 36, b: 36, l: phone ? 8 : 12 },
+      height: phone ? 280 : 340,
+      margin: { t: 24, r: phone ? 12 : 24, b: 36, l: phone ? 8 : 12 },
       xaxis: {
+        gridcolor: "rgba(0,0,0,0)",
+        zeroline: false,
+        linecolor: th.grid,
+        tickfont: { size: phone ? 10 : 12, color: th.text },
+        automargin: true,
+        fixedrange: true,
+      },
+      yaxis: {
         gridcolor: th.grid,
         zeroline: false,
         linecolor: th.grid,
         tickfont: { size: 11, color: th.muted },
         title: { text: label, font: { size: 11, color: th.muted } },
         rangemode: "tozero",
-        range: [0, Math.max(4, Math.ceil(maxV * 1.12))],
+        range: [0, Math.max(4, Math.ceil(maxV * 1.15))],
         dtick: maxV > 40 ? 10 : maxV > 20 ? 5 : maxV > 8 ? 2 : 1,
         automargin: true,
-      },
-      yaxis: {
-        gridcolor: "rgba(0,0,0,0)",
-        zeroline: false,
-        linecolor: th.grid,
-        tickfont: { size: phone ? 10 : 12, color: th.text },
-        automargin: true,
+        fixedrange: true,
       },
       hovermode: "closest",
       hoverlabel: {
@@ -1664,6 +1666,7 @@
     filterRows,
     countBy,
     SHOW_APP,
+    SHOW_APP_CHARTS,
     appOf,
     appList,
     filterByApp,

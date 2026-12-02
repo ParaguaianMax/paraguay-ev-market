@@ -45,15 +45,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <link rel="stylesheet" href="../css/style.css?v=20261202a" />
-  <link rel="stylesheet" href="../css/variant.css?v=20261202a" />
+  <link rel="stylesheet" href="../css/style.css?v=20261202b" />
+  <link rel="stylesheet" href="../css/variant.css?v=20261202b" />
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-  <script src="../js/chart-click.js?v=20261202a" defer></script>
-  <script src="../js/i18n.js?v=20261202a" defer></script>
-  <script src="../js/load-csv.js?v=20261202a" defer></script>
-  <script src="../js/chargers.js?v=20261202a" defer></script>
+  <script src="../js/chart-click.js?v=20261202b" defer></script>
+  <script src="../js/i18n.js?v=20261202b" defer></script>
+  <script src="../js/load-csv.js?v=20261202b" defer></script>
+  <script src="../js/chargers.js?v=20261202b" defer></script>
 </head><body>
   <header class="site">
     <div class="wrap">
@@ -119,7 +119,6 @@
 
       <div id="apps-section" hidden>
       <h2 id="apps" data-i18n="carga_apps_title">Ubicaciones de carga por app</h2>
-      <p class="lead" style="margin-top:-0.35rem;margin-bottom:0.5rem;font-size:0.95rem" data-i18n="carga_apps_lead">App con la que se habilita la carga en cada ubicación. La app puede ser de otra red.</p>
       <div id="chart-app-sites" class="chart-panel chart-bare chart-network-hbars"><div class="status" data-i18n="loading">Cargando…</div></div>
       <p class="chart-foot" id="app-sites-foot"></p>
       </div>
@@ -190,10 +189,9 @@
       const fBand = document.getElementById("f-band");
       const showApp = !!PYEVChargers.SHOW_APP;
       const fApp = showApp ? document.getElementById("f-app") : null;
-      if (showApp) {
-        document.getElementById("f-app-wrap").hidden = false;
-        document.getElementById("apps-section").hidden = false;
-      }
+      const showAppCharts = !!PYEVChargers.SHOW_APP_CHARTS;
+      if (showApp) document.getElementById("f-app-wrap").hidden = false;
+      if (showAppCharts) document.getElementById("apps-section").hidden = false;
       const appSitesEl = document.getElementById("chart-app-sites");
       const appSitesFoot = document.getElementById("app-sites-foot");
       const fQ = document.getElementById("f-q");
@@ -262,10 +260,10 @@
         const allN = PYEVChargers.chargerCounts(all, mode);
         const shownN = PYEVChargers.chargerCounts(mapRows);
         const pinN = PYEVChargers.chargerCounts(mapPins);
-        if (showApp) PYEVChargers.renderAppSites(appSitesEl, mapRows);
-        if (showApp && appSitesFoot) {
+        if (showAppCharts) PYEVChargers.renderAppSites(appSitesEl, mapRows);
+        if (showAppCharts && appSitesFoot) {
           const withApp = mapRows.filter((r) => PYEVChargers.appOf(r)).length;
-          appSitesFoot.innerHTML = PYEV.t("carga_apps_foot", { sites: "<b>" + mapRows.length + "</b>", withApp: withApp }) + " · " + esc(filterText);
+          appSitesFoot.innerHTML = PYEV.t("carga_apps_foot", { sites: mapRows.length, withApp: "<b>" + withApp + "</b>" }) + " · " + esc(filterText);
         }
         PYEVChargers.renderNetworkSites(networkSitesEl, mapRows);
         PYEVChargers.renderNetworkBars(networkBarsEl, mapRows);
@@ -353,6 +351,7 @@
           setTimeout(() => {
             PYEVChargers.renderNetworkSites(networkSitesEl, bandRows());
             PYEVChargers.renderNetworkBars(networkBarsEl, bandRows());
+            if (showAppCharts) PYEVChargers.renderAppSites(appSitesEl, bandRows());
             paintHistory();
           }, 30);
         });
@@ -369,6 +368,7 @@
             paintHistory();
             PYEVChargers.renderNetworkSites(networkSitesEl, bandRows());
             PYEVChargers.renderNetworkBars(networkBarsEl, bandRows());
+            if (showAppCharts) PYEVChargers.renderAppSites(appSitesEl, bandRows());
           }, 150);
         });
         try {
