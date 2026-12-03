@@ -27,13 +27,6 @@
     return unitsWord();
   }
 
-  function hintText() {
-    var L = lang();
-    if (L === "en") return "Tap the chart to see each value.";
-    if (L === "pt") return "Toque no gráfico para ver cada valor.";
-    return "Tocá el gráfico para ver cada valor.";
-  }
-
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
@@ -119,9 +112,9 @@
   function showHint(el) {
     var panel = panelFor(el);
     if (!panel) return;
-    panel.hidden = false;
+    panel.hidden = true;
     panel.dataset.state = "hint";
-    panel.textContent = hintText();
+    panel.textContent = "";
   }
 
   function lockLayout(layout) {
@@ -329,9 +322,4 @@
   if (!install()) {
     document.addEventListener("DOMContentLoaded", install);
   }
-  global.addEventListener("pyev-lang", function () {
-    document.querySelectorAll(".chart-readout").forEach(function (panel) {
-      if (panel.dataset.state === "hint") panel.textContent = hintText();
-    });
-  });
 })(typeof window !== "undefined" ? window : globalThis);

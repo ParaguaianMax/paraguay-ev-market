@@ -302,25 +302,6 @@ font-size: 1.02rem;
 line-height: 1.65;
 }
 .lead strong { color: var(--text); font-weight: 600; }
-.page-eyebrow {
-display: flex;
-flex-wrap: wrap;
-align-items: center;
-gap: 0.5rem;
-margin-top: 0.5rem;
-}
-.badge {
-display: inline-block;
-font-size: 0.7rem;
-font-weight: 700;
-letter-spacing: 0.04em;
-text-transform: uppercase;
-padding: 0.2rem 0.55rem;
-border-radius: var(--radius);
-border: 1px solid var(--line);
-background: var(--surface-2);
-color: var(--muted);
-}
 .pill {
 display: inline-block;
 font-size: 0.7rem;
@@ -419,12 +400,6 @@ color: var(--muted);
 font-size: 0.875rem;
 line-height: 1.55;
 margin: 0;
-}
-.card .arrow {
-color: var(--accent);
-font-weight: 600;
-font-size: 0.8rem;
-margin-top: 0.35rem;
 }
 .chart-panel {
 background: var(--surface);
@@ -1010,7 +985,7 @@ text-transform: uppercase;
 letter-spacing: 0.04em;
 color: var(--bev-ink);
 border-bottom: 1px solid var(--line);
-background: linear-gradient(90deg, var(--bev-wash), var(--phev-wash));
+background: var(--bev-wash);
 }
 .pt-group-head span:last-child { font-variant-numeric: tabular-nums; }
 .pt-group-cards {
@@ -1019,21 +994,11 @@ grid-template-columns: 1fr 1fr;
 flex: 1;
 }
 .pt-card {
-position: relative;
 min-width: 0;
-padding: 0.9rem 1rem 1rem 1.1rem;
+padding: 0.9rem 1rem 1rem;
 border-right: 1px solid var(--line);
 }
 .pt-card:last-child { border-right: 0; }
-.pt-card::before {
-content: "";
-position: absolute;
-left: 0;
-top: 0;
-bottom: 0;
-width: 4px;
-background: var(--c);
-}
 .pt-card .label {
 font-size: 0.68rem;
 text-transform: uppercase;
@@ -1300,7 +1265,7 @@ font-size: 0.82rem;
 text-align: left;
 cursor: pointer;
 }
-.mm-sticky-label { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.72rem; color: var(--muted); }
+.mm-sticky-label { font-weight: 600; font-size: 0.82rem; color: var(--muted); }
 .mm-sticky-summary { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .mm-sticky-action { color: var(--accent); font-size: 0.78rem; white-space: nowrap; }
 .mm-sticky-action::after { content: " ▴"; }
@@ -1367,14 +1332,9 @@ table.data td.conn-cell { white-space: nowrap; font-variant-numeric: tabular-num
 .chart-hscroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; max-width: 100%; }
 .chart-hscroll > .chart-panel { min-width: 0; }
 .chart-network-cols { min-height: 0; }
-.chart-scroll-hint { display: none; font-size: 0.75rem; color: var(--muted); margin: 0.2rem 0 0; }
-@media (max-width: 640px) {
-  .chart-hscroll.is-scrolling + .chart-scroll-hint { display: block; }
-}
 
 /* Tap readout under every chart (js/chart-click.js): name · number · unit grid. */
 .chart-readout { font-size: 0.8rem; line-height: 1.35; margin: 0.25rem 0 0.6rem; color: var(--text); }
-.chart-readout[data-state="hint"] { color: var(--muted); }
 .chart-readout-cat { font-weight: 650; margin-bottom: 0.1rem; }
 .chart-readout ul {
   list-style: none;

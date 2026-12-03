@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <link rel="icon" href="data:," />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="page_marcas">Marcas y modelos — Paraguay EV Market</title>
+  <title data-i18n="page_marcas">Marcas y modelos | Paraguay EV Market</title>
   <meta name="description" content="Ranking de marcas y modelos de vehículos livianos importados en Paraguay, por motorización." />
   <meta name="theme-color" content="#fdfdfc" />
   <script>
@@ -44,17 +44,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=20261203a" />
-  <link rel="stylesheet" href="../css/variant.css?v=20261203a" />
+  <link rel="stylesheet" href="../css/style.css?v=20261203b" />
+  <link rel="stylesheet" href="../css/variant.css?v=20261203b" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-  <script src="../js/chart-click.js?v=20261203a" defer></script>
-  <script src="../js/i18n.js?v=20261203a" defer></script>
-  <script src="../js/i18n-variant.js?v=20261203a" defer></script>
-  <script src="../js/load-csv.js?v=20261203a" defer></script>
-  <script src="../js/charts.js?v=20261203a" defer></script>
-  <script src="../js/models.js?v=20261203a" defer></script>
-  <script src="../js/nuevos.js?v=20261203a" defer></script>
-  <script src="../js/volumes-rankings.js?v=20261203a" defer></script>
+  <script src="../js/chart-click.js?v=20261203b" defer></script>
+  <script src="../js/i18n.js?v=20261203b" defer></script>
+  <script src="../js/i18n-variant.js?v=20261203b" defer></script>
+  <script src="../js/load-csv.js?v=20261203b" defer></script>
+  <script src="../js/charts.js?v=20261203b" defer></script>
+  <script src="../js/models.js?v=20261203b" defer></script>
+  <script src="../js/nuevos.js?v=20261203b" defer></script>
+  <script src="../js/volumes-rankings.js?v=20261203b" defer></script>
 </head><body>
   <header class="site">
     <div class="wrap">
@@ -77,13 +77,6 @@
   </div>
 
   <main class="wrap">
-    <div class="page-eyebrow">
-      <span class="badge" data-i18n="data_badge">Aduana PY · datos abiertos</span>
-      <span class="pill pill-bev">BEV</span>
-      <span class="pill pill-phev" data-i18n="pt_phev_short">PHEV + REEV</span>
-      <span class="pill pill-hev">HEV</span>
-      <span class="pill pill-ice">ICE</span>
-    </div>
     <h1 data-i18n="mm_title">Marcas y modelos</h1>
     <div class="nuevos-banner" data-nuevos-note hidden></div>
     <div class="vol-series-filter" id="volSeriesFilter" hidden>
@@ -132,14 +125,12 @@
               <button type="button" class="period-mode-btn" data-pt-mode="plugin" aria-pressed="false" data-i18n="vol_pt_plugin">Híbridos enchufables (PHEV)</button>
               <button type="button" class="period-mode-btn" data-pt-mode="hev" aria-pressed="false" data-i18n="vol_pt_hev">Híbridos no enchufables (HEV + mild)</button>
             </div>
-            <div id="volPtBanners" class="vol-pt-banners" hidden></div>
           </div>
           <div class="period-mode vol-cond-mode" id="volCondWrap" hidden role="group" aria-label="Condición" data-i18n-attr="aria-label:vol_cond_aria">
             <button type="button" class="period-mode-btn active" data-cond-mode="all" data-i18n="vol_cond_all">Todos</button>
             <button type="button" class="period-mode-btn" data-cond-mode="nuevo" data-i18n="vol_cond_nuevo">Nuevo</button>
             <button type="button" class="period-mode-btn" data-cond-mode="usado" data-i18n="vol_cond_usado">Usado</button>
           </div>
-          <span class="variant-hint" id="volScopeHint"></span>
         </div>
           </div>
         </div>

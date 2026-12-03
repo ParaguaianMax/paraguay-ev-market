@@ -52,15 +52,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=20261203a" />
-  <link rel="stylesheet" href="css/variant.css?v=20261203a" />
+  <link rel="stylesheet" href="css/style.css?v=20261203b" />
+  <link rel="stylesheet" href="css/variant.css?v=20261203b" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-  <script src="js/chart-click.js?v=20261203a" defer></script>
-  <script src="js/i18n.js?v=20261203a" defer></script>
-  <script src="js/i18n-variant.js?v=20261203a" defer></script>
-<script src="js/load-csv.js?v=20261203a" defer></script>
-  <script src="js/charts.js?v=20261203a" defer></script>
-  <script src="js/nuevos.js?v=20261203a" defer></script>
+  <script src="js/chart-click.js?v=20261203b" defer></script>
+  <script src="js/i18n.js?v=20261203b" defer></script>
+  <script src="js/i18n-variant.js?v=20261203b" defer></script>
+<script src="js/load-csv.js?v=20261203b" defer></script>
+  <script src="js/charts.js?v=20261203b" defer></script>
+  <script src="js/nuevos.js?v=20261203b" defer></script>
 </head>
 <body>
   <header class="site">
@@ -84,15 +84,7 @@
   </div>
 
   <main class="wrap">
-    <div class="page-eyebrow">
-      <span class="badge" data-i18n="data_badge">Aduana PY · datos abiertos</span>
-      <span class="pill pill-bev">BEV</span>
-      <span class="pill pill-phev" data-i18n="pt_phev_short">PHEV + REEV</span>
-      <span class="pill pill-hev">HEV</span>
-      <span class="pill pill-ice">ICE</span>
-    </div>
     <h1 data-i18n="home_title">Mercado híbrido / eléctrico en Paraguay</h1>
-    <p class="lead" data-i18n="home_lead">Importaciones mensuales de vehículos en Paraguay: eléctricos de batería (BEV), híbridos enchufables (PHEV + REEV), híbridos no enchufables (HEV + mild) y combustión (ICE).</p>
     <div class="nuevos-banner" data-nuevos-note hidden data-i18n="nuevos_banner">Solo 0 km</div>
 
 <div class="home-period">
@@ -123,7 +115,7 @@
       </div>
       <div id="home-bp-chart" class="chart-panel chart-bare chart-yty"></div>
       <p class="chart-foot" id="home-bp-note"></p>
-      <p class="home-link"><a href="pages/mercado.html#participacion" data-i18n="home_share_link">Ver participación completa →</a></p>
+      <p class="home-link"><a href="pages/mercado.html#participacion" data-i18n="home_share_link">Ver participación completa</a></p>
     </section>
 
     <section class="home-pie" aria-labelledby="home-pie-title">
@@ -137,32 +129,31 @@
         <h2 data-i18n="home_top_bev">Top 5 BEV</h2>
         <p class="pt-cut" data-home-top-cut></p>
         <ol class="top-bars bev" id="home-top-bev"></ol>
-        <p class="home-link"><a href="pages/marcas.html?periodo=ytd&amp;pt=bev#modelos" data-rank-link="bev" data-i18n="home_top_link">Ver ranking completo →</a></p>
+        <p class="home-link"><a href="pages/marcas.html?periodo=ytd&amp;pt=bev#modelos" data-rank-link="bev" data-i18n="home_top_link">Ver ranking completo</a></p>
       </div>
       <div class="home-top">
         <h2 data-i18n="home_top_phev">Top 5 híbridos enchufables (PHEV)</h2>
         <p class="pt-cut" data-home-top-cut></p>
         <ol class="top-bars phev" id="home-top-phev"></ol>
-        <p class="home-link"><a href="pages/marcas.html?periodo=ytd&amp;pt=plugin#modelos" data-rank-link="plugin" data-i18n="home_top_link">Ver ranking completo →</a></p>
+        <p class="home-link"><a href="pages/marcas.html?periodo=ytd&amp;pt=plugin#modelos" data-rank-link="plugin" data-i18n="home_top_link">Ver ranking completo</a></p>
       </div>
       <div class="home-top">
         <h2 data-i18n="home_top_nonplug">Top 5 híbridos no enchufables</h2>
         <p class="pt-cut" data-home-top-cut></p>
         <ol class="top-bars nonplug" id="home-top-nonplug"></ol>
-        <p class="home-link"><a href="pages/marcas.html?periodo=ytd&amp;pt=hev#modelos" data-rank-link="hev" data-i18n="home_top_link">Ver ranking completo →</a></p>
+        <p class="home-link"><a href="pages/marcas.html?periodo=ytd&amp;pt=hev#modelos" data-rank-link="hev" data-i18n="home_top_link">Ver ranking completo</a></p>
       </div>
     </section>
 
-    <h2 data-i18n="explore">Explorar</h2>
     <div class="cards">
       <a class="card" href="pages/mercado.html">
-        <h3><span data-i18n="card_mercado">Mercado</span> <span class="arrow" aria-hidden="true">→</span></h3>
+        <h3><span data-i18n="card_mercado">Mercado</span></h3>
       </a>
       <a class="card" href="pages/marcas.html">
-        <h3><span data-i18n="card_marcas">Marcas y modelos</span> <span class="arrow" aria-hidden="true">→</span></h3>
+        <h3><span data-i18n="card_marcas">Marcas y modelos</span></h3>
       </a>
       <a class="card" href="pages/carga.html">
-        <h3 data-i18n="card_chargers">Cargadores DC <span class="arrow" aria-hidden="true">→</span></h3>
+        <h3 data-i18n="card_chargers">Cargadores DC</h3>
         <p id="card-chargers-desc" data-i18n="card_chargers_desc">PlugShare, 2 oct 2026.</p>
       </a>
     </div>
@@ -319,7 +310,7 @@
         const curSums = monthOn ? mw.sums : d.ytd;
         const hasPrev = monthOn && mw.prevSums && mw.prevSums.TOTAL;
         periodNote.innerHTML = "<b>" + PYEVCharts.monthsLabel(curMonths) + "</b>" +
-          (hasPrev ? " · " + PYEV.t("period_vs", { prev: PYEVCharts.monthsLabel([mw.prevPeriod]) }) : monthOn ? "" : " · " + PYEV.t("period_ytd_hint"));
+          (hasPrev ? " · " + PYEV.t("period_vs", { prev: PYEVCharts.monthsLabel([mw.prevPeriod]) }) : "");
         PYEVCharts.renderPowertrainHeadline(kpis, curSums, monthOn
           ? { periods: curMonths, cond: cond, compare: "month", prev: hasPrev ? { sums: mw.prevSums, periods: [mw.prevPeriod] } : null }
           : { periods: curMonths, cond: cond, prev: { sums: d.prev, periods: d.prev.months } });

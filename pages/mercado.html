@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <link rel="icon" href="data:," />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="page_mercado">Mercado — Paraguay EV Market</title>
+  <title data-i18n="page_mercado">Mercado | Paraguay EV Market</title>
   <meta name="description" content="Participación y unidades del mercado de vehículos livianos en Paraguay." />
   <meta name="theme-color" content="#fdfdfc" />
   <script>
@@ -44,17 +44,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=20261203a" />
-  <link rel="stylesheet" href="../css/variant.css?v=20261203a" />
+  <link rel="stylesheet" href="../css/style.css?v=20261203b" />
+  <link rel="stylesheet" href="../css/variant.css?v=20261203b" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-  <script src="../js/chart-click.js?v=20261203a" defer></script>
-  <script src="../js/i18n.js?v=20261203a" defer></script>
-  <script src="../js/i18n-variant.js?v=20261203a" defer></script>
-  <script src="../js/load-csv.js?v=20261203a" defer></script>
-  <script src="../js/charts.js?v=20261203a" defer></script>
-  <script src="../js/models.js?v=20261203a" defer></script>
-  <script src="../js/nuevos.js?v=20261203a" defer></script>
-  <script src="../js/trajectories.js?v=20261203a" defer></script>
+  <script src="../js/chart-click.js?v=20261203b" defer></script>
+  <script src="../js/i18n.js?v=20261203b" defer></script>
+  <script src="../js/i18n-variant.js?v=20261203b" defer></script>
+  <script src="../js/load-csv.js?v=20261203b" defer></script>
+  <script src="../js/charts.js?v=20261203b" defer></script>
+  <script src="../js/models.js?v=20261203b" defer></script>
+  <script src="../js/nuevos.js?v=20261203b" defer></script>
+  <script src="../js/trajectories.js?v=20261203b" defer></script>
 </head><body>
   <header class="site">
     <div class="wrap">
@@ -77,13 +77,6 @@
   </div>
 
   <main class="wrap">
-    <div class="page-eyebrow">
-      <span class="badge" data-i18n="data_badge">Aduana PY · datos abiertos</span>
-      <span class="pill pill-bev">BEV</span>
-      <span class="pill pill-phev" data-i18n="pt_phev_short">PHEV + REEV</span>
-      <span class="pill pill-hev">HEV</span>
-      <span class="pill pill-ice">ICE</span>
-    </div>
     <h1 data-i18n="mercado_title">Mercado</h1>
     <div class="nuevos-banner" data-nuevos-note hidden></div>
     <p class="chart-foot reev-note" data-reev-note="../data/summary.json" hidden></p>
@@ -129,7 +122,6 @@
           <button type="button" class="period-mode-btn active" data-elec-mode="all" aria-pressed="true" data-i18n="elec_view_all">Todos sin ICE</button>
           <button type="button" class="period-mode-btn" data-elec-mode="hev" aria-pressed="false" data-i18n="elec_view_hev">Híbridos no enchufables (HEV + mild)</button>
         </div>
-        <p id="elecHevBanner" class="elec-chart-banner" hidden data-i18n="elec_view_hev_banner">Híbridos no enchufables (HEV + mild): HEV y mild (híbrido leve). No se enchufan.</p>
       </div>
       <div id="chart-elec" class="chart-panel chart-bare"><div class="status" data-i18n="loading">Cargando…</div></div>
     </section>
@@ -156,7 +148,6 @@
       const footExtra = document.getElementById("extra-foot");
       const viewBtns = document.querySelectorAll("[data-share-view]");
       const elecModeBtns = document.querySelectorAll("[data-elec-mode]");
-      const elecHevBanner = document.getElementById("elecHevBanner");
       let shareView = "elec";
       let electrifiedMode = "all";
       let allRows = [];
@@ -214,7 +205,6 @@
             btn.classList.toggle("active", on);
             btn.setAttribute("aria-pressed", on ? "true" : "false");
           });
-          if (elecHevBanner) elecHevBanner.hidden = electrifiedMode !== "hev";
           PYEVCharts.volumesElectrifiedChart(elElec, rows, { mode: electrifiedMode });
           // First chart on the page, drawn on load (no longer folded).
           {
@@ -226,7 +216,7 @@
               ? PYEV.t("traj_ice_below50_caption", { period: PYEV.periodLabel(crossing.period) })
               : PYEV.t("traj_ice_below50_unreached");
             footExtra.innerHTML = "<b>" + PYEV.t("traj_observed") + "</b> " +
-              PYEV.periodLabel(first.period) + " → " + PYEV.periodLabel(last.period) +
+              PYEV.periodLabel(first.period) + " – " + PYEV.periodLabel(last.period) +
               "<br><b>" + crossingCaption + "</b>";
           }
           if (window.__pyevScrollHash) window.__pyevScrollHash();

@@ -180,7 +180,6 @@
     const searchInput = document.getElementById("mmSearch");
     const brandMeta = document.getElementById("volBrandMeta");
     const modelMeta = document.getElementById("volModelMeta");
-    const scopeHint = document.getElementById("volScopeHint");
     const emptyEl = document.getElementById("vol-rankings-empty");
     const uiEl = document.getElementById("vol-rankings-ui");
     const scopeEmptyEl = document.getElementById("vol-scope-empty");
@@ -455,7 +454,6 @@
         btn.classList.toggle("active", on);
         btn.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      renderPtBanners();
       renderStickySummary();
       condBtns.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.condMode === condMode);
@@ -549,64 +547,6 @@
         const defYear = latest ? latest.slice(0, 4) : "";
         yearSel.value = years.includes(savedYear) ? savedYear : defYear;
       }
-    }
-
-    function scopeLabel() {
-      const periodRows = PYEVModels.filterByPeriodScope(marketRows, {
-        mode,
-        month: selectedMonthPeriod(),
-        year: yearSel && yearSel.value,
-      });
-      const periods = PYEVModels.periodsOf(periodRows);
-      if (!periods.length) return "";
-      let label = "";
-      if (mode === "month") label = PYEV.periodLabel(periods[0]);
-      else if (mode === "year") {
-        label =
-          t("vol_period_year") +
-          " " +
-          (yearSel.value || periods[0].slice(0, 4));
-      } else {
-        const first = periods[0];
-        const last = periods[periods.length - 1];
-        label =
-          t("vol_period_ytd") +
-          " · " +
-          PYEV.periodLabel(first) +
-          " – " +
-          PYEV.periodLabel(last);
-      }
-      if (ptSet.size) {
-        const bits = [];
-        if (ptSet.has("bev")) bits.push("BEV");
-        if (ptSet.has("plugin")) bits.push(t("vol_pt_plugin"));
-        if (ptSet.has("hev")) bits.push(t("vol_pt_hev"));
-        if (bits.length) label += " · " + bits.join(" + ");
-      }
-      if (condicionAvailable && condMode === "nuevo") label += " · " + t("vol_cond_nuevo");
-      else if (condicionAvailable && condMode === "usado") label += " · " + t("vol_cond_usado");
-      return label;
-    }
-
-    function renderPtBanners() {
-      const el = document.getElementById("volPtBanners");
-      if (!el) return;
-      const keys = [];
-      if (ptSet.has("bev")) keys.push("vol_pt_banner_bev");
-      if (ptSet.has("plugin")) keys.push("vol_pt_banner_plugin");
-      if (ptSet.has("hev")) keys.push("vol_pt_banner_hev");
-      el.replaceChildren();
-      if (!keys.length) {
-        el.hidden = true;
-        return;
-      }
-      keys.forEach((k) => {
-        const line = document.createElement("p");
-        line.className = "vol-pt-banner";
-        line.textContent = t(k);
-        el.appendChild(line);
-      });
-      el.hidden = false;
     }
 
     function setChartsEmpty(msg) {
@@ -716,8 +656,6 @@
         month: selectedMonthPeriod(),
         year: yearSel && yearSel.value,
       });
-      if (scopeHint) scopeHint.textContent = scopeLabel();
-
       if (!periodRows.length) {
         if (scopeEmptyEl) {
           scopeEmptyEl.hidden = false;

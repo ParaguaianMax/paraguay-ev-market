@@ -635,6 +635,7 @@
       el,
       [{
         type: "pie",
+        name: t("units"),
         hole: 0.58,
         sort: false,
         direction: "clockwise",
