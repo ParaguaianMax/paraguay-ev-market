@@ -52,15 +52,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=20261202d" />
-  <link rel="stylesheet" href="css/variant.css?v=20261202d" />
+  <link rel="stylesheet" href="css/style.css?v=20261203a" />
+  <link rel="stylesheet" href="css/variant.css?v=20261203a" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-  <script src="js/chart-click.js?v=20261202d" defer></script>
-  <script src="js/i18n.js?v=20261202d" defer></script>
-  <script src="js/i18n-variant.js?v=20261202d" defer></script>
-<script src="js/load-csv.js?v=20261202d" defer></script>
-  <script src="js/charts.js?v=20261202d" defer></script>
-  <script src="js/nuevos.js?v=20261202d" defer></script>
+  <script src="js/chart-click.js?v=20261203a" defer></script>
+  <script src="js/i18n.js?v=20261203a" defer></script>
+  <script src="js/i18n-variant.js?v=20261203a" defer></script>
+<script src="js/load-csv.js?v=20261203a" defer></script>
+  <script src="js/charts.js?v=20261203a" defer></script>
+  <script src="js/nuevos.js?v=20261203a" defer></script>
 </head>
 <body>
   <header class="site">
@@ -95,6 +95,14 @@
     <p class="lead" data-i18n="home_lead">Importaciones mensuales de vehículos en Paraguay: eléctricos de batería (BEV), híbridos enchufables (PHEV + REEV), híbridos no enchufables (HEV + mild) y combustión (ICE).</p>
     <div class="nuevos-banner" data-nuevos-note hidden data-i18n="nuevos_banner">Solo 0 km</div>
 
+<div class="home-period">
+      <div class="period-mode" role="group" data-i18n-attr="aria-label:period_aria" aria-label="Período de los datos">
+        <button type="button" class="period-mode-btn active" data-home-period="ytd" aria-pressed="true" data-i18n="period_ytd">Acumulado del año (YTD)</button>
+        <button type="button" class="period-mode-btn" data-home-period="month" aria-pressed="false" data-i18n="period_month">Último mes</button>
+      </div>
+      <span class="home-period-note" id="home-period-note"></span>
+    </div>
+
 <div id="kpis" class="pt-headline">
       <div class="status" data-i18n="loading">Cargando…</div>
     </div>
@@ -116,6 +124,12 @@
       <div id="home-bp-chart" class="chart-panel chart-bare chart-yty"></div>
       <p class="chart-foot" id="home-bp-note"></p>
       <p class="home-link"><a href="pages/mercado.html#participacion" data-i18n="home_share_link">Ver participación completa →</a></p>
+    </section>
+
+    <section class="home-pie" aria-labelledby="home-pie-title">
+      <h2 id="home-pie-title" data-i18n="pie_title">Composición de los electrificados</h2>
+      <p class="pt-cut" id="home-pie-cut"></p>
+      <div id="home-pie"></div>
     </section>
 
     <section class="home-tops" aria-label="Modelos más importados" data-i18n-attr="aria-label:home_top_aria">
@@ -175,7 +189,13 @@
       const topPhev = document.getElementById("home-top-phev");
       const topNon = document.getElementById("home-top-nonplug");
       const chargerDesc = document.getElementById("card-chargers-desc");
+      const pieBox = document.getElementById("home-pie");
+      const pieCut = document.getElementById("home-pie-cut");
+      const periodNote = document.getElementById("home-period-note");
       let S = null;
+      let mode = "ytd"; // "ytd" (default) | "month" = latest month vs the previous one
+      let drawSeq = 0;
+      const monthCache = {};
       const esc = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       const pct = (n, d) => (d ? PYEV.fmtPct((100 * n) / d) : "—");
 
@@ -183,12 +203,13 @@
         return PYEV.isNuevosOnly && PYEV.isNuevosOnly() ? "nuevo" : "all";
       }
 
-      function topList(el, items) {
+      function topList(el, items, prevUnits) {
         if (!el) return;
         const max = items.reduce((m, it) => Math.max(m, it.units), 0) || 1;
         el.innerHTML = items.map((it) =>
           '<li><div class="top-name"><span>' + esc(it.label) + "</span>" +
           (it.powertrain === "OTHERS" ? ' <span class="pill pill-others">mild</span>' : "") +
+          (prevUnits ? PYEVCharts.deltaHtml(it.units, prevUnits[it.marca + "|" + it.modelo + "|" + it.powertrain] || 0) : "") +
           '<b>' + PYEV.fmtInt(it.units) + "</b></div>" +
           '<div class="top-track"><div class="top-fill" style="width:' + ((100 * it.units) / max).toFixed(1) + '%"></div></div></li>'
         ).join("");
@@ -208,16 +229,102 @@
         });
       });
 
+      const PERIOD_KEYS = ["ytd", "month"];
+      document.querySelectorAll("[data-home-period]").forEach((b) => {
+        b.addEventListener("click", () => {
+          if (!PERIOD_KEYS.includes(b.dataset.homePeriod) || b.dataset.homePeriod === mode) return;
+          mode = b.dataset.homePeriod;
+          draw();
+        });
+      });
+
+      function shiftPeriod(p, n) {
+        const y = +p.slice(0, 4), m = +p.slice(5, 7);
+        const i = y * 12 + (m - 1) + n;
+        return String(Math.floor(i / 12)).padStart(4, "0") + "-" + String((i % 12) + 1).padStart(2, "0");
+      }
+
+      // Month row of data.monthly as full sums (monthly has no ICE: TOTAL minus the rest).
+      function monthSums(r) {
+        if (!r) return null;
+        const o = { BEV: r.BEV || 0, PHEV: r.PHEV || 0, HEV: r.HEV || 0, OTHERS: r.OTHERS || 0, TOTAL: r.TOTAL || 0 };
+        o.ICE = Math.max(0, o.TOTAL - o.BEV - o.PHEV - o.HEV - o.OTHERS);
+        return o;
+      }
+
+      // Latest month and the one before it, from the data (never hard-coded).
+      function monthWindow(d) {
+        const rows = (d.monthly || []).slice().sort((a, b) => (a.period < b.period ? -1 : 1));
+        if (!rows.length) return null;
+        const last = rows[rows.length - 1];
+        const prevRow = rows.find((r) => r.period === shiftPeriod(last.period, -1)) || null;
+        return {
+          period: last.period,
+          sums: monthSums(last),
+          prevPeriod: prevRow ? prevRow.period : null,
+          prevSums: prevRow ? monthSums(prevRow) : null,
+        };
+      }
+
+      // Same rules as scripts/build-summary.py: LightVehicles + leve, condicion nuevo when 0 km.
+      async function loadMonthModels(period, cond) {
+        const key = period + "|" + cond;
+        if (!monthCache[key]) {
+          monthCache[key] = fetch("data/models/" + period + ".csv", { cache: "no-cache" })
+            .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then((txt) => {
+              const agg = { BEV: {}, PHEV: {}, NONPLUG: {} };
+              const units = {};
+              PYEV.parseCSV(txt).forEach((r) => {
+                if (r.variant !== "LightVehicles" || r.segmento !== "leve") return;
+                if (String(r.period).trim() !== period) return;
+                if (cond === "nuevo" && String(r.condicion || "").trim().toLowerCase() !== "nuevo") return;
+                let pt = String(r.powertrain || "").trim().toUpperCase();
+                if (!["BEV", "PHEV", "HEV", "OTHERS", "ICE"].includes(pt)) pt = "OTHERS";
+                const grp = pt === "BEV" ? "BEV" : pt === "PHEV" ? "PHEV" : pt === "HEV" || pt === "OTHERS" ? "NONPLUG" : null;
+                if (!grp) return;
+                const k = r.marca.trim() + "|" + r.modelo.trim() + "|" + pt;
+                units[k] = (units[k] || 0) + (Number(r.units) || 0);
+                agg[grp][k] = (agg[grp][k] || 0) + (Number(r.units) || 0);
+              });
+              const PT_ORDER = ["BEV", "PHEV", "HEV", "ICE", "OTHERS"];
+              const top = {};
+              Object.keys(agg).forEach((g) => {
+                top[g] = Object.keys(agg[g]).map((k) => {
+                  const [marca, modelo, pt] = k.split("|");
+                  return { marca, modelo, powertrain: pt, label: marca + " " + modelo, units: Math.round(agg[g][k]) };
+                }).sort((a, b) => b.units - a.units || (a.label < b.label ? -1 : a.label > b.label ? 1 : 0) || PT_ORDER.indexOf(a.powertrain) - PT_ORDER.indexOf(b.powertrain)).slice(0, 5);
+              });
+              return { top: top, units: units };
+            });
+          monthCache[key].catch(() => { delete monthCache[key]; });
+        }
+        return monthCache[key];
+      }
+
       function draw() {
         if (!S) return;
         const cond = condKey();
         const d = S.conditions[cond];
         if (PYEV.syncNuevosUI) PYEV.syncNuevosUI();
-        PYEVCharts.renderPowertrainHeadline(kpis, d.ytd, {
-          periods: d.ytd.months,
-          cond: cond,
-          prev: { sums: d.prev, periods: d.prev.months },
+        const seq = ++drawSeq;
+        const mw = mode === "month" ? monthWindow(d) : null;
+        const monthOn = !!mw;
+        document.querySelectorAll("[data-home-period]").forEach((b) => {
+          const on = (b.dataset.homePeriod === "month") === monthOn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
         });
+        const curMonths = monthOn ? [mw.period] : d.ytd.months;
+        const curSums = monthOn ? mw.sums : d.ytd;
+        const hasPrev = monthOn && mw.prevSums && mw.prevSums.TOTAL;
+        periodNote.innerHTML = "<b>" + PYEVCharts.monthsLabel(curMonths) + "</b>" +
+          (hasPrev ? " · " + PYEV.t("period_vs", { prev: PYEVCharts.monthsLabel([mw.prevPeriod]) }) : monthOn ? "" : " · " + PYEV.t("period_ytd_hint"));
+        PYEVCharts.renderPowertrainHeadline(kpis, curSums, monthOn
+          ? { periods: curMonths, cond: cond, compare: "month", prev: hasPrev ? { sums: mw.prevSums, periods: [mw.prevPeriod] } : null }
+          : { periods: curMonths, cond: cond, prev: { sums: d.prev, periods: d.prev.months } });
+        pieCut.textContent = PYEVCharts.cutLabel(curMonths, cond) + " · " + PYEV.t("pie_lead");
+        PYEVCharts.renderElectrifiedPie(pieBox, curSums, hasPrev ? { prev: mw.prevSums } : {});
         // Carga "Público" mode (public and working), from build-summary.py.
         const c = (S.chargers && S.chargers.public) || {};
         meta.innerHTML =
@@ -246,11 +353,28 @@
           pphev: pct(p.PHEV, p.TOTAL),
           prevPeriod: PYEVCharts.monthsLabel(p.months),
         });
-        const cut = PYEVCharts.cutLabel(d.ytd.months, cond);
+        const cut = PYEVCharts.cutLabel(curMonths, cond);
         document.querySelectorAll("[data-home-top-cut]").forEach((el) => { el.textContent = cut; });
-        topList(topBev, d.top.BEV);
-        topList(topPhev, d.top.PHEV || []);
-        topList(topNon, d.top.NONPLUG);
+        setRankLinks();
+        if (!monthOn) {
+          topList(topBev, d.top.BEV);
+          topList(topPhev, d.top.PHEV || []);
+          topList(topNon, d.top.NONPLUG);
+        } else {
+          Promise.all([
+            loadMonthModels(mw.period, cond),
+            mw.prevPeriod ? loadMonthModels(mw.prevPeriod, cond).catch(() => null) : Promise.resolve(null),
+          ]).then(([cur, prev]) => {
+            if (seq !== drawSeq) return;
+            const pu = prev ? prev.units : null;
+            topList(topBev, cur.top.BEV, pu);
+            topList(topPhev, cur.top.PHEV, pu);
+            topList(topNon, cur.top.NONPLUG, pu);
+          }).catch(() => {
+            if (seq !== drawSeq) return;
+            [topBev, topPhev, topNon].forEach((el) => { el.innerHTML = '<li class="status error">' + PYEV.t("month_lists_error") + "</li>"; });
+          });
+        }
         if (chargerDesc) chargerDesc.textContent = PYEV.t("card_chargers_counts", { plugs: PYEV.fmtInt(c.plugs), sites: PYEV.fmtInt(c.sites) });
       }
 
@@ -258,8 +382,13 @@
       // of the cutoff year, with the chip. The URL carries it, so a new tab works too.
       function setRankLinks() {
         const year = S && S.cutoff ? "&anio=" + String(S.cutoff).slice(0, 4) : "";
+        const mw = mode === "month" && S ? monthWindow(S.conditions[condKey()]) : null;
         document.querySelectorAll("[data-rank-link]").forEach((a) => {
-          a.setAttribute("href", "pages/marcas.html?periodo=ytd" + year + "&pt=" + a.dataset.rankLink + "#modelos");
+          a.setAttribute("href", "pages/marcas.html?periodo=" + (mw ? "month" : "ytd") + year + "&pt=" + a.dataset.rankLink + "#modelos");
+          a.onclick = () => {
+            // Marcas y modelos opens its month picker on the month saved for the session.
+            if (mw) { try { sessionStorage.setItem("pyev-vol-period-month", mw.period); } catch (e) {} }
+          };
         });
       }
 
@@ -279,7 +408,15 @@
         const n = window.innerWidth < 640;
         if (n !== narrow) { narrow = n; if (S) PYEVCharts.bevPhevChart(chart, S.conditions[condKey()].monthly, { hev: bpHev() }); }
       });
-      window.addEventListener("pyev-theme", () => { if (chart && chart._pyevRows) PYEVCharts.restyleTheme(chart); });
+      window.addEventListener("pyev-theme", () => {
+        if (chart && chart._pyevRows) PYEVCharts.restyleTheme(chart);
+        PYEVCharts.restylePie(pieBox);
+      });
+      let lastW = window.innerWidth;
+      window.addEventListener("resize", () => {
+        if ((window.innerWidth < 640) !== (lastW < 640)) PYEVCharts.restylePie(pieBox);
+        lastW = window.innerWidth;
+      });
     });
   </script>
 </body>

@@ -177,8 +177,6 @@
     const modelChart = document.getElementById("chart-top-models");
     const brandTable = document.getElementById("table-top-brands");
     const modelTable = document.getElementById("table-top-models");
-    const bevChart = document.getElementById("chart-bev-rank");
-    const bevTable = document.getElementById("table-bev-rank");
     const searchInput = document.getElementById("mmSearch");
     const brandMeta = document.getElementById("volBrandMeta");
     const modelMeta = document.getElementById("volModelMeta");
@@ -368,7 +366,6 @@
       });
     }
     bindEditionClicks(modelTable, "main");
-    bindEditionClicks(bevTable, "bev");
     if (searchInput) {
       searchInput.addEventListener("input", () => draw());
     }
@@ -379,11 +376,8 @@
     let allModelRows = [];
     let marketRows = [];
     let lastModels = [];
-    let lastBevModels = [];
     let periodTotal = 0;
-    let bevTotal = 0;
     const expandedModels = new Set();
-    const expandedBev = new Set();
     let plotGen = 0;
     let modelClickBound = null;
     let topLimit = lsGet(TOP_KEY) === "all" ? "all" : "20";
@@ -621,7 +615,6 @@
       if (modelChart) modelChart.innerHTML = html;
       if (brandTable) brandTable.innerHTML = "";
       if (modelTable) modelTable.innerHTML = "";
-      if (bevTable) bevTable.innerHTML = "";
       if (brandMeta) brandMeta.textContent = t("vol_showing_n", { n: "0" });
       if (modelMeta) modelMeta.textContent = t("vol_showing_n", { n: "0" });
       if (brandPicker) brandPicker.sync([]);
@@ -799,30 +792,7 @@
       lastModels = models;
       paintModelTable();
       bindModelChartClicks(models);
-      paintBevRanking(periodRows, qOn);
       renderHeadline(periodRows);
-    }
-
-    function paintBevRanking(periodRows, qOn) {
-      if (!bevChart && !bevTable) return;
-      let base = periodRows;
-      const cond = condicionAvailable ? condMode : "all";
-      if (cond === "nuevo" || cond === "usado") base = PYEVModels.filterModels(base, { condicion: cond });
-      base = PYEVModels.marketSeriesRows(base).filter((r) => r.powertrain === "BEV");
-      // This table's cut is BEV only, so its % is of all BEV units in the period.
-      bevTotal = base.reduce((a, r) => a + (Number(r.units) || 0), 0);
-      if (brandPicker.selected.size) base = base.filter((r) => brandPicker.selected.has(r.marca));
-      let ranked = PYEVModels.rankModels(base, { topN: 0 });
-      ranked.forEach((m, i) => { m.rank = i + 1; });
-      if (qOn) ranked = ranked.filter((m) => matchesQuery(m.marca + " " + m.modelo + " " + m.label));
-      const cap = topLimit === "all" || qOn ? Infinity : TOP_DEFAULT;
-      const shown = ranked.slice(0, cap);
-      if (bevChart) {
-        bevChart.innerHTML = "";
-        PYEVModels.renderTopModelChart(bevChart, shown);
-      }
-      lastBevModels = shown;
-      paintBevTable();
     }
 
     function paintModelTable() {
@@ -831,14 +801,6 @@
         grand: periodTotal,
         showGroupTotals: false,
         expandedModels,
-      });
-    }
-    function paintBevTable() {
-      if (!bevTable) return;
-      PYEVModels.renderTopModelTable(bevTable, lastBevModels, {
-        grand: bevTotal,
-        showGroupTotals: false,
-        expandedModels: expandedBev,
       });
     }
     function queryTokens() {
@@ -853,11 +815,10 @@
 
     function toggleModelEdition(key, which) {
       if (!key) return;
-      const set = which === "bev" ? expandedBev : expandedModels;
+      const set = expandedModels;
       if (set.has(key)) set.delete(key);
       else set.add(key);
-      if (which === "bev") paintBevTable();
-      else paintModelTable();
+      paintModelTable();
     }
 
     function bindModelChartClicks(models) {

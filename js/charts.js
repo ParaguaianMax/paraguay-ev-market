@@ -137,6 +137,23 @@
   }
 
   /**
+   * Unit change as "▲ 12 (+8%)" in a span coloured by direction (green up, red down).
+   * Used in "Último mes" mode (vs the previous month). Empty when there is nothing to compare.
+   */
+  function deltaHtml(cur, old) {
+    if (old == null || isNaN(old)) return "";
+    const d = Math.round(cur - old);
+    const cls = d > 0 ? "up" : d < 0 ? "down" : "flat";
+    const arrow = d > 0 ? "▲" : d < 0 ? "▼" : "=";
+    let txt = arrow + " " + global.PYEV.fmtInt(Math.abs(d));
+    if (old > 0 && d !== 0) {
+      const c = Math.round(((cur - old) / old) * 100);
+      txt += " (" + (c > 0 ? "+" : c < 0 ? "−" : "±") + Math.abs(c) + "%)";
+    }
+    return '<span class="dl ' + cls + '">' + txt + "</span>";
+  }
+
+  /**
    * Calendar-year totals per group (BEV, PHEV, HEV + mild, ICE, total) with the
    * change against the previous year. A partial year is compared with the same
    * months of the year before; the first year has no comparison.
@@ -507,8 +524,13 @@
     const unitChange = unitChangeLabel;
     const ppChange = (cur, old) =>
       ppChangeLabel(total ? (100 * cur) / total : 0, ps.TOTAL ? (100 * old) / ps.TOTAL : 0);
+    const month = opts.compare === "month";
     const delta = (cur, old) => {
       if (!ps) return "";
+      if (month) {
+        return '<div class="pt-delta" title="' + t("hl_delta_title_month") + '">' + deltaHtml(cur, old) +
+          " · " + ppChange(cur, old) + " " + t("hl_vs") + " " + prevLabel + "</div>";
+      }
       const u = unitChange(cur, old);
       return '<div class="pt-delta" title="' + t("hl_delta_title") + '">' + ppChange(cur, old) +
         (u ? " · " + u : "") + " " + t("hl_vs") + " " + prevLabel + "</div>";
@@ -519,7 +541,7 @@
     const prevPlug = ps ? (ps.BEV || 0) + (ps.PHEV || 0) : 0;
     const cutLine =
       '<div class="pt-cut">' + cutLabel(opts.periods, opts.cond) + " · <b>" + units(total) + "</b>" +
-      (ps ? ' <span class="pt-cut-delta">(' + unitChange(total, ps.TOTAL) + " " + t("hl_vs") + " " + prevLabel + ")</span>" : "") +
+      (ps ? ' <span class="pt-cut-delta">(' + (month ? deltaHtml(total, ps.TOTAL) : unitChange(total, ps.TOTAL)) + " " + t("hl_vs") + " " + prevLabel + ")</span>" : "") +
       "</div>";
     container.classList.toggle("cut-only", !!opts.cutOnly);
     if (opts.cutOnly) {
@@ -530,7 +552,7 @@
       cutLine +
       '<div class="pt-grid" role="group" aria-label="' + t("hl_aria") + '">' +
       '<div class="pt-group"><div class="pt-group-head"><span>' + t("hl_plug") + "</span><span>" +
-      P.fmtInt(plug) + " · " + pct(plug) + (ps ? ' · <span class="pt-head-delta">' + ppChange(plug, prevPlug) + "</span>" : "") + "</span></div>" +
+      P.fmtInt(plug) + " · " + pct(plug) + (ps ? ' · <span class="pt-head-delta">' + (month ? deltaHtml(plug, prevPlug) + " · " : "") + ppChange(plug, prevPlug) + "</span>" : "") + "</span></div>" +
       '<div class="pt-group-cards">' +
       card("bev", t("hl_bev"), s.BEV || 0, null, ps && ps.BEV) +
       card("phev", t("hl_phev"), s.PHEV || 0, null, ps && ps.PHEV) +
@@ -544,6 +566,106 @@
       ) +
       card("ice", t("hl_ice"), s.ICE || 0, null, ps && ps.ICE) +
       "</div>";
+  }
+
+  /** Whole-tenth percentages of `vals` that add up to exactly 100.0 (largest remainder). */
+  function sharesTenths(vals) {
+    const tot = vals.reduce((a, b) => a + b, 0);
+    if (!tot) return vals.map(() => 0);
+    const raw = vals.map((v) => (v * 1000) / tot);
+    const out = raw.map(Math.floor);
+    let rest = 1000 - out.reduce((a, b) => a + b, 0);
+    raw
+      .map((r, i) => [r - Math.floor(r), i])
+      .sort((a, b) => b[0] - a[0] || a[1] - b[1])
+      .forEach((x) => {
+        if (rest > 0) { out[x[1]]++; rest--; }
+      });
+    return out;
+  }
+
+  /**
+   * Inicio: donut of the electrified universe only (BEV | PHEV + REEV | HEV + mild),
+   * each slice as a share of all electrified vehicles, with units. sums: { BEV, PHEV,
+   * HEV, OTHERS }. opts.prev = sums of the previous month adds the change per slice
+   * (units, and share in pp). Shares use one decimal and add up to 100.0.
+   */
+  function renderElectrifiedPie(container, sums, opts) {
+    if (!container) return;
+    opts = opts || {};
+    const P = global.PYEV;
+    const t = P.t;
+    const col = C();
+    const dark = isDark();
+    const groups = (s) => [
+      { k: "BEV", label: t("hl_bev"), n: s.BEV || 0 },
+      { k: "PHEV", label: t("hl_phev"), n: s.PHEV || 0 },
+      { k: "HEV", label: t("hl_nonplug"), n: (s.HEV || 0) + (s.OTHERS || 0) },
+    ];
+    const cur = groups(sums || {});
+    const total = cur.reduce((a, g) => a + g.n, 0);
+    const tenths = sharesTenths(cur.map((g) => g.n));
+    const prev = opts.prev ? groups(opts.prev) : null;
+    const prevTotal = prev ? prev.reduce((a, g) => a + g.n, 0) : 0;
+    const prevTenths = prev ? sharesTenths(prev.map((g) => g.n)) : null;
+    const pctTxt = (th) => (th / 10).toFixed(1) + "%";
+    container._pyevPie = { sums: sums, opts: opts };
+    if (!total) {
+      container.innerHTML = '<div class="status">—</div>';
+      return;
+    }
+    const rows = cur.map((g, i) => {
+      let d = "";
+      if (prev && prevTotal) {
+        d = " " + deltaHtml(g.n, prev[i].n) + ' <span class="dl pp">' + ppChangeLabel(tenths[i] / 10, prevTenths[i] / 10) + "</span>";
+      }
+      return '<li class="pie-row ' + g.k.toLowerCase() + '"><span class="pie-dot" aria-hidden="true"></span>' +
+        '<span class="pie-name">' + g.label + '</span><span class="pie-val"><b>' + pctTxt(tenths[i]) + "</b> · " +
+        P.fmtInt(g.n) + " " + t("units") + d + "</span></li>";
+    });
+    container.innerHTML =
+      '<div class="pie-wrap"><div class="pie-col"><div class="pie-chart" role="img" aria-label="' + t("pie_aria") + '"></div></div>' +
+      '<ul class="pie-legend">' + rows.join("") +
+      '<li class="pie-row total"><span class="pie-name">' + t("pie_total") + '</span><span class="pie-val"><b>' +
+      P.fmtInt(total) + "</b> " + t("units") + (prev && prevTotal ? " " + deltaHtml(total, prevTotal) : "") + "</span></li></ul></div>";
+    const el = container.querySelector(".pie-chart");
+    const narrow = typeof window !== "undefined" && window.innerWidth < 640;
+    const text = dark ? "#ecebe6" : "#1a1a18";
+    Plotly.newPlot(
+      el,
+      [{
+        type: "pie",
+        hole: 0.58,
+        sort: false,
+        direction: "clockwise",
+        rotation: 0,
+        labels: cur.map((g) => g.label),
+        values: cur.map((g) => g.n),
+        text: tenths.map(pctTxt),
+        textinfo: "text",
+        textposition: "inside",
+        insidetextorientation: "horizontal",
+        textfont: { size: narrow ? 11 : 12, color: dark ? ["#141413", "#141413", "#141413"] : ["#ffffff", "#1a1a18", "#ffffff"] },
+        marker: { colors: cur.map((g) => col[g.k]), line: { color: dark ? "#141413" : "#fdfdfc", width: 2 } },
+        hovertemplate: "<b>%{label}</b><br>%{text} · %{value:,} " + t("units") + "<extra></extra>",
+        showlegend: false,
+      }],
+      plotlyLayout({
+        height: narrow ? 230 : 260,
+        margin: { t: 6, r: 6, b: 6, l: 6 },
+        hovermode: "closest",
+        annotations: [{
+          x: 0.5, y: 0.5, xref: "paper", yref: "paper", showarrow: false, align: "center",
+          text: "<b>" + P.fmtInt(total) + "</b><br>" + t("pie_center"),
+          font: { size: 13, color: text },
+        }],
+      }),
+      { responsive: true, displayModeBar: false }
+    );
+  }
+
+  function restylePie(container) {
+    if (container && container._pyevPie) renderElectrifiedPie(container, container._pyevPie.sums, container._pyevPie.opts);
   }
 
   /** Inicio: monthly BEV and PHEV share (% of each month's units), one axis. */
@@ -620,6 +742,10 @@
     cutLabel,
     monthsLabel,
     bevPhevChart,
+    deltaHtml,
+    ppChangeLabel,
+    renderElectrifiedPie,
+    restylePie,
     plotlyLayout,
     restyleTheme,
   };

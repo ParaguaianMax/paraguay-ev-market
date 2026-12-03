@@ -1547,3 +1547,33 @@ table.data td.conn-cell { white-space: nowrap; font-variant-numeric: tabular-num
 
 #apps-section:has(.app-detail:not([hidden])) .chart-readout { display: none; }
 .app-detail[hidden] { display: none; }
+
+/* Inicio: period toggle (YTD | last month), deltas vs previous month, electrified pie */
+.home-period { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.9rem; margin: 0.25rem 0 0.9rem; }
+.home-period-note { font-size: 0.82rem; color: var(--muted); }
+.home-period-note b { color: var(--text); font-weight: 600; }
+.dl { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dl.up { color: var(--ok); font-weight: 600; }
+.dl.down { color: var(--danger); font-weight: 600; }
+.dl.flat, .dl.pp { color: var(--muted); }
+.top-name .dl { font-size: 0.74rem; font-weight: 600; }
+.top-name .dl.flat { font-weight: 400; }
+.home-pie { margin: 1.75rem 0 0.5rem; }
+.home-pie h2 { font-size: 1.2rem; margin: 0 0 0.15rem; }
+.home-pie .pt-cut { margin-bottom: 0.5rem; }
+.pie-wrap { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 1rem 2rem; align-items: center; }
+.pie-col { min-width: 0; }
+.pie-legend { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+.pie-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.1rem 0.5rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; line-height: 1.35; }
+.pie-row.total { grid-template-columns: minmax(0, 1fr); }
+.pie-dot { width: 0.7rem; height: 0.7rem; margin-top: 0.3rem; background: var(--c); }
+.pie-row.bev { --c: var(--bev); }
+.pie-row.phev { --c: var(--phev); }
+.pie-row.hev { --c: var(--hev); }
+.pie-name { font-weight: 600; }
+.pie-val { grid-column: 2; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pie-row.total .pie-val { grid-column: 1; }
+.pie-val b { color: var(--text); font-size: 1rem; }
+@media (max-width: 720px) {
+.pie-wrap { grid-template-columns: 1fr; }
+}
