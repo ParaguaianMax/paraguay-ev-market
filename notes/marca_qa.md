@@ -108,6 +108,15 @@ Not added to the map. Keep the Aduana marca as published:
 | `SEGWAY POW` | POWERSPORTS UT6M ICE usado 1, recreativo |
 | `M` | (sin modelo) ICE 1 |
 
+
+## 2026-12-03 (Max) — G9 marca BYD → GEELY (RIDDARA RD6)
+
+Line-level override, not a typo alias. February 2026 despacho `26DA000000061434` item 2 was declared BYD; the text is a Radar Horizon / Riddara RD6 BEV (VIN `LA71CUG39S0152964`). Published as **GEELY** / **RIDDARA RD6** / BEV. Item 1 of the same despacho (BYD Yuan Plus) is unchanged. No new entries in `marca_aliases.json`.
+
+Brand QA after rebuild of 2025-08, 2025-12, 2026-01, 2026-02, 2026-05, 2026-06, 2026-07, 2026-09, 2026-10 and 2026-11: every published `marca` already matches `canonical_marca`. `scan_suspicious` only repeats pre-existing pairs (including ARCBOX vs ARCFOX, still not merged per the odd-brands decision above).
+
+Related model work from the same approval (not brand-map changes): Honda E:NS1/E:NP2, Chevrolet SPARK EUV, ArcFox T1 / ALPHA S5 / ALPHA T5, Toyota BZ3X, BYD Seagull, unify `RIDDARA RD6 PLUG-IN` → model RIDDARA RD6 (trims in `edicion`), iCAUR 03T LUXURY Nov subtipo REEV. G3 and G11 left `(sin modelo)`. See `classificacao.md` and `data/audit/bev_sin_modelo_riddara_icaur_2026-12-03.csv`.
+
 ## How to extend
 1. Add `"ALIAS": "CANONICAL"` under `aliases` in `data/marca_aliases.json` (and mirror in `.yaml`).
 2. Bump `version` / `updated`.

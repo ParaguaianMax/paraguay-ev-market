@@ -276,7 +276,6 @@ period,variant,segmento,marca,modelo,edicion,powertrain,condicion,units,source,n
 2026-10,LightVehicles,leve,FIAT,STRADA RANCH D/C,,ICE,nuevo,4,Aduana PY datos abiertos,NCM 8704.31 GVW≤5t pickup/camioneta,
 2026-10,LightVehicles,leve,FORLAND,BJ1030V6JB5-DA,,ICE,nuevo,4,Aduana PY datos abiertos,NCM 8704.21 GVW≤5t pickup/camioneta,
 2026-10,LightVehicles,leve,GAC,GS8 GL,,ICE,nuevo,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
-2026-10,LightVehicles,leve,GEELY,RIDDARA RD6,,PHEV,nuevo,4,Aduana PY datos abiertos,8704 + pickup/camioneta keyword,
 2026-10,LightVehicles,leve,GREATWALL,TANK 300,,PHEV,nuevo,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-10,LightVehicles,leve,HONDA,E:NS1,,BEV,nuevo,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-10,LightVehicles,leve,HYUNDAI,I30,,ICE,usado,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
@@ -316,6 +315,7 @@ period,variant,segmento,marca,modelo,edicion,powertrain,condicion,units,source,n
 2026-10,LightVehicles,leve,FIAT,TITANO,,ICE,usado,3,Aduana PY datos abiertos,NCM 8704.21 GVW≤5t pickup/camioneta,
 2026-10,LightVehicles,leve,GAC,EMZOOM GS,,ICE,nuevo,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-10,LightVehicles,leve,GEELY,RADAR KING KONG,,BEV,nuevo,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
+2026-10,LightVehicles,leve,GEELY,RIDDARA RD6,GLX,PHEV,nuevo,3,Aduana PY datos abiertos,8704 + pickup/camioneta keyword,
 2026-10,LightVehicles,leve,HINO,DUTRO,,ICE,usado,3,Aduana PY datos abiertos,NCM 8704.21 GVW≤5t pickup/camioneta,
 2026-10,LightVehicles,leve,HYUNDAI,ACCENT,,ICE,usado,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-10,LightVehicles,leve,ICAUR,03T LUXURY,,PHEV,nuevo,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),REEV
@@ -506,6 +506,7 @@ period,variant,segmento,marca,modelo,edicion,powertrain,condicion,units,source,n
 2026-10,LightVehicles,leve,GAC AION,I60/2027,,BEV,nuevo,1,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-10,LightVehicles,leve,GEELY,(sin modelo),,BEV,nuevo,1,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-10,LightVehicles,leve,GEELY,CITYRAY,,ICE,nuevo,1,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
+2026-10,LightVehicles,leve,GEELY,RIDDARA RD6,GS,PHEV,nuevo,1,Aduana PY datos abiertos,8704 + pickup/camioneta keyword,
 2026-10,LightVehicles,leve,GMC,SIERRA,,ICE,usado,1,Aduana PY datos abiertos,NCM 8704.21 GVW≤5t pickup/camioneta,
 2026-10,LightVehicles,leve,GREATWALL,POER 24 SUPER LUX,,ICE,nuevo,1,Aduana PY datos abiertos,NCM 8704.21 GVW≤5t pickup/camioneta,
 2026-10,LightVehicles,leve,HONDA,FIT,,ICE,usado,1,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),

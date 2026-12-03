@@ -163,7 +163,7 @@ period,variant,segmento,marca,modelo,edicion,powertrain,condicion,units,source,n
 2025-08,LightVehicles,leve,FORD,MUSTANG,,ICE,usado,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2025-08,LightVehicles,leve,GREATWALL,JOLION,,ICE,nuevo,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2025-08,LightVehicles,leve,HINO,DUTRO,,ICE,usado,4,Aduana PY datos abiertos,NCM 8704.21 GVW≤5t pickup/camioneta,
-2025-08,LightVehicles,leve,HONDA,(sin modelo),,BEV,nuevo,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
+2025-08,LightVehicles,leve,HONDA,E:NS1,,BEV,nuevo,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2025-08,LightVehicles,leve,KGM,REXTON,,ICE,nuevo,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2025-08,LightVehicles,leve,PEUGEOT,3008 ALLURE,,ICE,nuevo,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2025-08,LightVehicles,leve,TOYOTA,AQUA,,HEV,usado,4,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),

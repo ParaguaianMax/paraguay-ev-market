@@ -255,7 +255,7 @@ period,variant,segmento,marca,modelo,edicion,powertrain,condicion,units,source,n
 2026-06,LightVehicles,leve,CHEVROLET,MONTANA PREMIER II,,ICE,nuevo,3,Aduana PY datos abiertos,NCM 8704.31 GVW≤5t pickup/camioneta,
 2026-06,LightVehicles,leve,DAIHATSU,MIRA,,ICE,usado,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-06,LightVehicles,leve,GEELY,E5,,BEV,nuevo,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
-2026-06,LightVehicles,leve,HONDA,(sin modelo),,BEV,nuevo,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
+2026-06,LightVehicles,leve,HONDA,E:NS1,,BEV,nuevo,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-06,LightVehicles,leve,HYUNDAI,I30,,ICE,usado,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-06,LightVehicles,leve,HYUNDAI,I40,,ICE,usado,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-06,LightVehicles,leve,HYUNDAI,NEW PALISADE LIMITED,,HEV,nuevo,3,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),

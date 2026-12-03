@@ -522,7 +522,7 @@ period,variant,segmento,marca,modelo,edicion,powertrain,condicion,units,source,n
 2026-09,LightVehicles,leve,FORD,RANGER RAPTOR,,ICE,nuevo,1,Aduana PY datos abiertos,NCM 8704.31 GVW≤5t pickup/camioneta,
 2026-09,LightVehicles,leve,FORD,THUNDERBIRD,,ICE,usado,1,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-09,LightVehicles,leve,FORD,TRANSIT CONNECT,,ICE,usado,1,Aduana PY datos abiertos,passenger van/minibus (Hiace/Staria/…) counts as leve,
-2026-09,LightVehicles,leve,GEELY,RIDDARA RD6,,PHEV,nuevo,1,Aduana PY datos abiertos,8704 + pickup/camioneta keyword,
+2026-09,LightVehicles,leve,GEELY,RIDDARA RD6,GS,PHEV,nuevo,1,Aduana PY datos abiertos,8704 + pickup/camioneta keyword,
 2026-09,LightVehicles,leve,GENESIS,G80,,ICE,usado,1,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-09,LightVehicles,leve,GMC,HUMMER EV,,BEV,usado,1,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
 2026-09,LightVehicles,leve,HONDA,FIT,,HEV,usado,1,Aduana PY datos abiertos,NCM 8703 automóvil/turismo (default leve),
