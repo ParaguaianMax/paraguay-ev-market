@@ -1,12 +1,13 @@
 # Canonical marca aliases for Paraguay EV/imports Volume data
-# version: 5  updated: 2026-10-08
+# version: 6  updated: 2026-12-03
 # policy: UPPERCASE after basic cleanup. Prefer official Latin spelling; MERCEDES-BENZ with hyphen. Only high-confidence aliases auto-apply. Do not merge distinct brands (BYD≠BYTON, MITSUBISHI≠MITSUBISHI FUSO).
 # Machine source of truth: marca_aliases.json
+# 2026-12-03: typo aliases HYUINDAI, TOIYOTA, MERCE3DES BENZ, LINK CO (Max).
 # 2026-10-08: SSANGYONG = KGM (canonical KGM, more common in the data); SAMSUNG -> RENAULT SAMSUNG; LI XIANG -> LI AUTO.
 # Kept separate: GEELY RADAR / RADAR / RIDDARA, HUMMER, KAIYUN / PICKMAN.
 
-version: 5
-updated: "2026-10-08"
+version: 6
+updated: "2026-12-03"
 aliases:
   "CREVROLET": "CHEVROLET"
   "SUSUKI": "SUZUKI"
@@ -20,12 +21,15 @@ aliases:
   "MERCEDES BENEZ": "MERCEDES-BENZ"
   "MERCEDES": "MERCEDES-BENZ"
   "MERCEDESBENZ": "MERCEDES-BENZ"
+  "MERCE3DES BENZ": "MERCEDES-BENZ"
   "HUYNDAI": "HYUNDAI"
+  "HYUINDAI": "HYUNDAI"
   "HYUNDIA": "HYUNDAI"
   "TOTOTA": "TOYOTA"
   "TOTOYA": "TOYOTA"
   "TOYATA": "TOYOTA"
   "TOYOYA": "TOYOTA"
+  "TOIYOTA": "TOYOTA"
   "MITSUBISHII": "MITSUBISHI"
   "MITSUBUSHI": "MITSUBISHI"
   "VOLSKWAGEN": "VOLKSWAGEN"
@@ -42,6 +46,7 @@ aliases:
   "LYNK&CO": "LYNK CO"
   "LYNK CO.": "LYNK CO"
   "LYNK": "LYNK CO"
+  "LINK CO": "LYNK CO"
   "LANDROVER": "LAND ROVER"
   "LAND  ROVER": "LAND ROVER"
   "GREAT WALL": "GREATWALL"

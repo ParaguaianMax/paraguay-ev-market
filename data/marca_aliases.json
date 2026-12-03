@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "updated": "2026-11-02",
+  "version": 6,
+  "updated": "2026-12-03",
   "canonical_policy": "UPPERCASE after basic cleanup. Prefer official Latin spelling; MERCEDES-BENZ with hyphen. Only high-confidence aliases auto-apply. Do not merge distinct brands (BYD≠BYTON, MITSUBISHI≠MITSUBISHI FUSO). Trailing punctuation and money-like numbers glued to a brand (e.g. MITSUBISHI21.496,52 = FOB typed into MARCA) are stripped in canonical_marca. SSANGYONG and KGM (KG Mobility, the renamed SsangYong) are one brand: canonical KGM, the more common name in the data (735 vs 146 units, 2022-01..2026-09; Max 2026-10-08).",
   "aliases": {
     "MERCEDES BENZ": "MERCEDES-BENZ",
@@ -218,7 +218,11 @@
     "LI XIANG": "LI AUTO",
     "CREVROLET": "CHEVROLET",
     "SUSUKI": "SUZUKI",
-    "JEACOO": "JAECOO"
+    "JEACOO": "JAECOO",
+    "HYUINDAI": "HYUNDAI",
+    "TOIYOTA": "TOYOTA",
+    "MERCE3DES BENZ": "MERCEDES-BENZ",
+    "LINK CO": "LYNK CO"
   },
   "proposed": [
     {
@@ -518,5 +522,12 @@
     "CREVROLET→CHEVROLET",
     "SUSUKI→SUZUKI",
     "JEACOO→JAECOO (Max, chat 2026-11-02)"
+  ],
+  "approved_2026_12_03": [
+    "HYUINDAI→HYUNDAI (1u, 2026-11 TUCSON usado ICE)",
+    "TOIYOTA→TOYOTA (1u, 2026-11 IST usado ICE)",
+    "MERCE3DES BENZ→MERCEDES-BENZ (1u, 2026-11 ML 350 usado ICE)",
+    "LINK CO→LYNK CO (1u, 2026-11 900 MODEL nuevo PHEV)",
+    "Odd brands left as declared (Max 2026-12-03): 212, BMF, YU HE, ARCBOX, SEGWAY POW, M"
   ]
 }

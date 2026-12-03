@@ -1,7 +1,7 @@
 # Marca QA — Paraguay models
 
-**Updated:** 2026-10-02 (America/Asunción)  
-**Map:** (v2 includes CF MOTO→CFMOTO)  [`data/marca_aliases.json`](../data/marca_aliases.yaml) (v1) + JSON twin  
+**Updated:** 2026-12-03 (America/Asunción)  
+**Map:** [`data/marca_aliases.json`](../data/marca_aliases.json) (v6, 2026-12-03) + [YAML twin](../data/marca_aliases.yaml)  
 **Pipeline:** `marca_normalize.canonical_marca` used by `normalize_marca` in `build_report_2026_YTD.py`, `write_site_models_csv` in `build_report_month.py`, and `export_volume.py`.
 
 ## Rule
@@ -81,6 +81,32 @@ After canonical: **`MERCEDES-BENZ` = 4418** (single marca).
 
 ## do_not_merge
 See `do_not_merge` in `data/marca_aliases.json`.
+
+
+
+## 2026-12-03 (Max) — aliases de novembro e marcas estranhas
+
+Typo aliases added to the canonical map (apply in every year; in the published models they only appeared in 2026-11). Earlier years already had the official brand in `MARCA ITEM` even when the description typo'd it.
+
+| alias | marca_oficial | units (2026-11) | row after merge |
+|---|---|---:|---|
+| `HYUINDAI` | `HYUNDAI` | 1 | TUCSON ICE usado: 76 → 77 |
+| `TOIYOTA` | `TOYOTA` | 1 | IST ICE usado: 135 → 136 |
+| `MERCE3DES BENZ` | `MERCEDES-BENZ` | 1 | ML 350 ICE usado: 1 → 2 |
+| `LINK CO` | `LYNK CO` | 1 | 900 MODEL PHEV nuevo: new row under LYNK CO |
+
+### Odd brands — leave as declared (Max 2026-12-03)
+
+Not added to the map. Keep the Aduana marca as published:
+
+| marca | 2026-11 (published) |
+|---|---|
+| `212` | ADVENTURER ICE 2 + NAVIGATOR ICE 1 (nuevo) |
+| `BMF` | (sin modelo) ICE nuevo 2 |
+| `YU HE` | (sin modelo) ICE nuevo 1 |
+| `ARCBOX` | (sin modelo) PHEV nuevo 2 (maybe ARCFOX; not merged) |
+| `SEGWAY POW` | POWERSPORTS UT6M ICE usado 1, recreativo |
+| `M` | (sin modelo) ICE 1 |
 
 ## How to extend
 1. Add `"ALIAS": "CANONICAL"` under `aliases` in `data/marca_aliases.json` (and mirror in `.yaml`).
