@@ -31,6 +31,9 @@
 --phev: #82b02a;
 --phev-ink: #557a12;
 --phev-wash: #f1f7e1;
+--reev: #b3c43a;
+--reev-ink: #5c6a10;
+--reev-wash: #f3f7d4;
 --hev: #c8650f;
 --hev-ink: #a14f06;
 --hev-wash: #fbeee0;
@@ -66,6 +69,9 @@
 --phev: #cfe874;
 --phev-ink: #cfe874;
 --phev-wash: #252b12;
+--reev: #e4ea7a;
+--reev-ink: #e4ea7a;
+--reev-wash: #2a2c12;
 --hev: #f0953c;
 --hev-ink: #f0953c;
 --hev-wash: #2e1f10;
@@ -313,6 +319,7 @@ border: 1px solid transparent;
 }
 .pill-bev { background: var(--bev-wash); color: var(--bev-ink); border-color: color-mix(in srgb, var(--bev) 25%, transparent); }
 .pill-phev { background: var(--phev-wash); color: var(--phev-ink); border-color: color-mix(in srgb, var(--phev) 25%, transparent); }
+.pill-reev { background: var(--reev-wash); color: var(--reev-ink); border-color: color-mix(in srgb, var(--reev) 25%, transparent); }
 .pill-hev { background: var(--hev-wash); color: var(--hev-ink); border-color: color-mix(in srgb, var(--hev) 25%, transparent); }
 .pill-others { background: var(--others-wash); color: var(--others-ink); border-color: color-mix(in srgb, var(--others) 25%, transparent); }
 .pill-ice { background: var(--ice-wash); color: var(--ice-ink); border-color: color-mix(in srgb, var(--ice) 25%, transparent); }
@@ -498,6 +505,7 @@ flex-shrink: 0;
 }
 .lg-bev::before { background: var(--bev); }
 .lg-phev::before { background: var(--phev); }
+.lg-reev::before { background: var(--reev); }
 .lg-hev::before { background: var(--hev); }
 .lg-others::before { background: var(--others); }
 .lg-ice::before { background: var(--ice); }
@@ -1172,6 +1180,7 @@ color: var(--text);
 table.data.brand-cols td.pt-num { font-variant-numeric: tabular-nums; }
 table.data.brand-cols th.c-bev, table.data.brand-cols td.c-bev { color: var(--bev-ink); }
 table.data.brand-cols th.c-phev, table.data.brand-cols td.c-phev { color: var(--phev-ink); }
+table.data.brand-cols th.c-reev, table.data.brand-cols td.c-reev { color: var(--reev-ink); }
 table.data.brand-cols th.c-hev, table.data.brand-cols td.c-hev { color: var(--hev-ink); }
 table.data.brand-cols th.c-others, table.data.brand-cols td.c-others { color: var(--others-ink, var(--hev-ink)); }
 table.data.brand-cols th.c-ice, table.data.brand-cols td.c-ice { color: var(--ice-ink); }

@@ -311,10 +311,10 @@
 
   function colors() {
     if (isDark()) {
-      return { BEV: "#2fc46a", PHEV: "#cfe874", HEV: "#f0953c", OTHERS: "#f7c77e", ICE: "#9a978e", TOTAL: "#a9c4e8" };
+      return { BEV: "#2fc46a", PHEV: "#cfe874", REEV: "#e4ea7a", HEV: "#f0953c", OTHERS: "#f7c77e", ICE: "#9a978e", TOTAL: "#a9c4e8" };
     }
     // Plug-ins green (BEV strong, PHEV light), HEV/mild amber, ICE grey. Mirrors css vars.
-    return { BEV: "#0f7a3a", PHEV: "#82b02a", HEV: "#c8650f", OTHERS: "#dd9a2b", ICE: "#6b6860", TOTAL: "#1d4f91" };
+    return { BEV: "#0f7a3a", PHEV: "#82b02a", REEV: "#b3c43a", HEV: "#c8650f", OTHERS: "#dd9a2b", ICE: "#6b6860", TOTAL: "#1d4f91" };
   }
 
   global.PYEV = Object.assign(global.PYEV || {}, {

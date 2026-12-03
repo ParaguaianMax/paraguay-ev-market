@@ -2,15 +2,21 @@
  * Brand/model detail for Volume/Marcas page.
  * Prefers data/models/YYYY-MM.csv (or manifest.json); falls back to Paraguay_models.csv
  * (assembled by .github/workflows/assemble-paraguay-models.yml, edicion as last column).
- * Header: period,variant,segmento,marca,modelo,powertrain,units[,condicion][,edicion],source,notes
+ * Header: period,variant,segmento,marca,modelo,powertrain,units[,condicion][,edicion][,subtipo],source,notes
  * Optional condicion: nuevo|usado|desconocido (when absent, UI hides the new/used filter).
  * Optional edicion: trim; blank means no edition. Absent column → ranking unchanged.
+ * Optional subtipo: REEV marks a PHEV as extended-range. Market totals still count
+ * those units as PHEV; brand/model tables and charts show them in a REEV column.
  */
 (function (global) {
   const POWERTRAINS = ["BEV", "PHEV", "HEV", "ICE", "OTHERS"];
+  // Display order for brand/model tables and stacked bars. REEV is a subtype of
+  // PHEV in the source (powertrain stays PHEV for filters and market totals).
+  const DISPLAY_POWERTRAINS = ["BEV", "PHEV", "REEV", "HEV", "OTHERS", "ICE"];
   const PILL = {
     BEV: "pill-bev",
     PHEV: "pill-phev",
+    REEV: "pill-reev",
     HEV: "pill-hev",
     ICE: "pill-ice",
     OTHERS: "pill-others",
@@ -67,6 +73,29 @@
   function normalizePowertrain(v) {
     const e = String(v || "").trim().toUpperCase();
     return POWERTRAINS.includes(e) ? e : "OTHERS";
+  }
+
+  function normalizeSubtipo(v) {
+    return String(v || "").trim().toUpperCase();
+  }
+
+  /** PHEV row flagged extended-range in the monthly `subtipo` column. */
+  function isReev(r) {
+    return r && r.powertrain === "PHEV" && normalizeSubtipo(r.subtipo) === "REEV";
+  }
+
+  /** Powertrain key used in brand/model breakdowns. Market totals still use `powertrain`. */
+  function displayPt(r) {
+    return isReev(r) ? "REEV" : r.powertrain;
+  }
+
+  function reevByPeriod(rows) {
+    const out = {};
+    (rows || []).forEach((r) => {
+      if (!isReev(r)) return;
+      out[r.period] = (out[r.period] || 0) + (Number(r.units) || 0);
+    });
+    return out;
   }
 
   /** Normalize to nuevo|usado|desconocido|"" (blank/absent → ""). */
@@ -193,6 +222,9 @@
       edicion: "edicion",
       edición: "edicion",
       edition: "edicion",
+      subtipo: "subtipo",
+      subtype: "subtipo",
+      sub_tipo: "subtipo",
     };
     const headers = rawHeaders.map((h) => alias[h.toLowerCase()] || h);
     return lines
@@ -223,6 +255,7 @@
         if (Object.prototype.hasOwnProperty.call(row, "edicion")) {
           row.edicion = String(row.edicion || "").trim();
         }
+        row.subtipo = normalizeSubtipo(row.subtipo);
         row.source = String(row.source || "").trim();
         row.notes = String(row.notes || "").trim();
         return row;
@@ -354,6 +387,7 @@
     return { rows, missing: false, url };
   }
 
+  let loadCache = null;
   async function loadParaguayModels(explicitUrl) {
     // Explicit URL (tests / overrides) → single file only
     if (explicitUrl) {
@@ -363,6 +397,8 @@
       return { rows, missing: rows.length < MIN_ROWS, url: explicitUrl };
     }
 
+    if (loadCache) return loadCache;
+    loadCache = (async () => {
     try {
       const monthly = await loadMonthlyModels();
       if (monthly.rows.length >= MIN_ROWS || monthly.sources.length > 0) {
@@ -393,6 +429,14 @@
       }
       throw err;
     }
+    })();
+    return loadCache.then(
+      (v) => v,
+      (err) => {
+        loadCache = null;
+        throw err;
+      }
+    );
   }
 
   function sumUnits(rows) {
@@ -415,7 +459,8 @@
     (rows || []).forEach((r) => {
       if (!e[r.marca]) e[r.marca] = { marca: r.marca, total: 0, byPt: {} };
       e[r.marca].total += r.units;
-      e[r.marca].byPt[r.powertrain] = (e[r.marca].byPt[r.powertrain] || 0) + r.units;
+      const pt = displayPt(r);
+      e[r.marca].byPt[pt] = (e[r.marca].byPt[pt] || 0) + r.units;
     });
     let a = Object.values(e).sort((x, y) => y.total - x.total);
     if (topN && a.length > topN) {
@@ -437,12 +482,13 @@
   function byModel(rows, topN) {
     const e = {};
     (rows || []).forEach((r) => {
-      const k = r.marca + "\0" + r.modelo + "\0" + r.powertrain;
+      const pt = displayPt(r);
+      const k = r.marca + "\0" + r.modelo + "\0" + pt;
       if (!e[k]) {
         e[k] = {
           marca: r.marca,
           modelo: r.modelo,
-          powertrain: r.powertrain,
+          powertrain: pt,
           units: 0,
           label: r.marca + " " + r.modelo,
         };
@@ -477,7 +523,8 @@
         if (editionAware) e[k].editionMap = {};
       }
       e[k].total += r.units;
-      e[k].byPt[r.powertrain] = (e[k].byPt[r.powertrain] || 0) + r.units;
+      const pt = displayPt(r);
+      e[k].byPt[pt] = (e[k].byPt[pt] || 0) + r.units;
       if (editionAware) {
         const name = Object.prototype.hasOwnProperty.call(r, "edicion")
           ? String(r.edicion || "").trim()
@@ -507,12 +554,13 @@
     const editionAware = hasEdicion(rows);
     const e = {};
     (rows || []).forEach((r) => {
-      const k = r.marca + "\0" + r.modelo + "\0" + r.powertrain;
+      const pt = displayPt(r);
+      const k = r.marca + "\0" + r.modelo + "\0" + pt;
       if (!e[k]) {
         e[k] = {
           marca: r.marca,
           modelo: r.modelo,
-          powertrain: r.powertrain,
+          powertrain: pt,
           label: r.marca + " " + r.modelo,
           total: 0,
           byPt: {},
@@ -520,7 +568,7 @@
         if (editionAware) e[k].editionMap = {};
       }
       e[k].total += r.units;
-      e[k].byPt[r.powertrain] = (e[k].byPt[r.powertrain] || 0) + r.units;
+      e[k].byPt[pt] = (e[k].byPt[pt] || 0) + r.units;
       if (editionAware) {
         const name = Object.prototype.hasOwnProperty.call(r, "edicion")
           ? String(r.edicion || "").trim()
@@ -532,7 +580,7 @@
       (x, y) =>
         y.total - x.total ||
         (x.label < y.label ? -1 : x.label > y.label ? 1 : 0) ||
-        POWERTRAINS.indexOf(x.powertrain) - POWERTRAINS.indexOf(y.powertrain)
+        DISPLAY_POWERTRAINS.indexOf(x.powertrain) - DISPLAY_POWERTRAINS.indexOf(y.powertrain)
     );
     if (topN && a.length > topN) a = a.slice(0, topN);
     if (editionAware) {
@@ -707,7 +755,7 @@
       .map((f) => (narrow ? f.short : f.tick))
       .reverse();
     const fullNames = full.map((f) => f.tick).reverse();
-    const traces = POWERTRAINS.map((pt) => ({
+    const traces = DISPLAY_POWERTRAINS.map((pt) => ({
       type: "bar",
       orientation: "h",
       name: ptLabel(pt),
@@ -821,7 +869,8 @@
   function renderBrandColumnTable(el, brands, grandTotal) {
     const cols = [
       ["BEV", "BEV", "c-bev"],
-      ["PHEV", ptLabel("PHEV"), "c-phev"],
+      ["PHEV", "PHEV", "c-phev"],
+      ["REEV", t("reev_col"), "c-reev"],
       ["HEV", "HEV", "c-hev"],
       ["OTHERS", t("mild_col"), "c-others"],
       ["ICE", "ICE", "c-ice"],
@@ -872,7 +921,7 @@
     // Share of the whole cut (period + 0 km toggle + powertrain), not of the rows shown.
     const grand = opts.grand || brands.reduce((a, b) => a + b.total, 0);
     brands.forEach((b, i) => {
-      const pts = POWERTRAINS.filter((pt) => (b.byPt[pt] || 0) > 0);
+      const pts = DISPLAY_POWERTRAINS.filter((pt) => (b.byPt[pt] || 0) > 0);
       let groupUnits = 0;
       let groupPct = 0;
       pts.forEach((pt, j) => {
@@ -948,7 +997,7 @@
       t("units") +
       "</th>" + pctHead + "</tr></thead><tbody>";
     models.forEach((m, i) => {
-      const pts = POWERTRAINS.filter((pt) => (m.byPt[pt] || 0) > 0);
+      const pts = DISPLAY_POWERTRAINS.filter((pt) => (m.byPt[pt] || 0) > 0);
       const editions = m.editions;
       const key = editions ? modelEditionKey(m) : "";
       const open = !!(editions && expanded && expanded.has(key));
@@ -1042,6 +1091,9 @@
 
   /** Users never see the raw OTHERS code: it is "mild" (light hybrid). */
   function ptLabel(pt) {
+    if (pt === "REEV") return (global.PYEV && global.PYEV.t) ? global.PYEV.t("reev_col") : "REEV";
+    // Brand/model views split PHEV and REEV, so this is just "PHEV", not the family name.
+    if (pt === "PHEV") return "PHEV";
     return global.PYEV && global.PYEV.ptName ? global.PYEV.ptName(pt, true) : (pt === "OTHERS" ? "mild" : pt);
   }
 
@@ -1104,6 +1156,7 @@
       (global.PYEV && global.PYEV.colors && global.PYEV.colors()) || {
         BEV: "#0f7a3a",
         PHEV: "#82b02a",
+        REEV: "#b3c43a",
         HEV: "#c8650f",
         OTHERS: "#dd9a2b",
         ICE: "#6b6860",
@@ -1121,6 +1174,10 @@
 
   global.PYEVModels = {
     POWERTRAINS,
+    DISPLAY_POWERTRAINS,
+    isReev,
+    displayPt,
+    reevByPeriod,
     loadParaguayModels,
     parseModelsCSV,
     resolveModelsUrl,
@@ -1327,7 +1384,7 @@
       }
       const flat = [];
       brands.forEach((b) => {
-        POWERTRAINS.forEach((pt) => {
+        DISPLAY_POWERTRAINS.forEach((pt) => {
           const u = b.byPt[pt] || 0;
           if (u > 0) flat.push({ marca: b.marca, powertrain: pt, units: u, total: b.total });
         });

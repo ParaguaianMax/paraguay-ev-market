@@ -395,34 +395,24 @@
   /** Month-by-month share table under volumes — exact %. */
   function renderShareTable(container, rows) {
     if (!container || !rows || !rows.length) return;
-    const cats = ["BEV", "PHEV", "HEV", "OTHERS", "ICE", "electrified"];
-    const labels = {
-      BEV: "BEV",
-      PHEV: global.PYEV.ptName("PHEV", true),
-      HEV: "HEV",
-      OTHERS: "mild",
-      ICE: "ICE",
-      electrified: "Electrificados",
-    };
-    let head =
+    const pctOf = (n, d) => (d ? (100 * n) / d : 0);
+    const head =
       "<thead><tr><th>" + global.PYEV.t("month") + "</th><th class='num'>" + global.PYEV.t("total") + "</th>" +
-      cats.map((c) => "<th class='num'>" + labels[c] + "</th>").join("") +
-      cats.map((c) => "<th class='num'>% " + labels[c] + "</th>").join("") +
-      "</tr></thead>";
-    // Simpler: units + % side by side per category
-    head =
-      "<thead><tr><th>" + global.PYEV.t("month") + "</th><th class='num'>" + global.PYEV.t("total") + "</th>" +
-      ["BEV", "PHEV", "HEV", global.PYEV.t("mild_col"), "ICE", global.PYEV.t("plug_short")].map((c) => "<th class='num'>" + c + "</th><th class='num'>%</th>").join("") +
+      ["BEV", "PHEV", global.PYEV.t("reev_col"), "HEV", global.PYEV.t("mild_col"), "ICE", global.PYEV.t("plug_short")].map((c) => "<th class='num'>" + c + "</th><th class='num'>%</th>").join("") +
       "</tr></thead>";
     const body = rows
       .map((r) => {
+        const reev = Number(r.REEV) || 0;
+        const phev = Math.max(0, (Number(r.PHEV) || 0) - reev);
+        const plug = (Number(r.BEV) || 0) + (Number(r.PHEV) || 0);
         const cells = [
-          ["BEV", r.BEV, r.share.BEV],
-          ["PHEV", r.PHEV, r.share.PHEV],
-          ["HEV", r.HEV, r.share.HEV],
-          ["OTHERS", r.OTHERS, r.share.OTHERS],
-          ["ICE", r.ICE, r.share.ICE],
-          ["plug", (r.BEV || 0) + (r.PHEV || 0), r.TOTAL ? (100 * ((r.BEV || 0) + (r.PHEV || 0))) / r.TOTAL : 0],
+          ["BEV", r.BEV, r.share && r.share.BEV != null ? r.share.BEV : pctOf(r.BEV, r.TOTAL)],
+          ["PHEV", phev, pctOf(phev, r.TOTAL)],
+          ["REEV", reev, pctOf(reev, r.TOTAL)],
+          ["HEV", r.HEV, r.share && r.share.HEV != null ? r.share.HEV : pctOf(r.HEV, r.TOTAL)],
+          ["OTHERS", r.OTHERS, r.share && r.share.OTHERS != null ? r.share.OTHERS : pctOf(r.OTHERS, r.TOTAL)],
+          ["ICE", r.ICE, r.share && r.share.ICE != null ? r.share.ICE : pctOf(r.ICE, r.TOTAL)],
+          ["plug", plug, pctOf(plug, r.TOTAL)],
         ]
           .map(
             ([, u, p]) =>
