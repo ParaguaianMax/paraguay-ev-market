@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-02T17:24:09-03:00",
- "cutoff": "2026-10",
+ "generated": "2026-12-03T08:55:36-03:00",
+ "cutoff": "2026-11",
  "conditions": {
   "nuevo": {
    "ytd": {
-    "BEV": 1457,
-    "PHEV": 2845,
-    "HEV": 4180,
+    "BEV": 1625,
+    "PHEV": 3301,
+    "HEV": 4814,
     "OTHERS": 22,
-    "ICE": 36430,
-    "TOTAL": 44934,
+    "ICE": 40144,
+    "TOTAL": 49906,
     "months": [
      "2026-01",
      "2026-02",
@@ -20,16 +20,17 @@
      "2026-07",
      "2026-08",
      "2026-09",
-     "2026-10"
+     "2026-10",
+     "2026-11"
     ]
    },
    "prev": {
-    "BEV": 559,
-    "PHEV": 848,
-    "HEV": 1501,
+    "BEV": 624,
+    "PHEV": 954,
+    "HEV": 1735,
     "OTHERS": 26,
-    "ICE": 27324,
-    "TOTAL": 30258,
+    "ICE": 30498,
+    "TOTAL": 33837,
     "months": [
      "2025-01",
      "2025-02",
@@ -40,18 +41,18 @@
      "2025-07",
      "2025-08",
      "2025-09",
-     "2025-10"
+     "2025-10",
+     "2025-11"
     ]
    },
    "last12": {
-    "BEV": 1611,
-    "PHEV": 3103,
-    "HEV": 4724,
+    "BEV": 1714,
+    "PHEV": 3453,
+    "HEV": 5124,
     "OTHERS": 22,
-    "ICE": 42642,
-    "TOTAL": 52102,
+    "ICE": 43182,
+    "TOTAL": 53495,
     "months": [
-     "2025-11",
      "2025-12",
      "2026-01",
      "2026-02",
@@ -62,18 +63,18 @@
      "2026-07",
      "2026-08",
      "2026-09",
-     "2026-10"
+     "2026-10",
+     "2026-11"
     ]
    },
    "prev12": {
-    "BEV": 786,
-    "PHEV": 947,
-    "HEV": 1794,
-    "OTHERS": 38,
-    "ICE": 34086,
-    "TOTAL": 37651,
+    "BEV": 766,
+    "PHEV": 1018,
+    "HEV": 1835,
+    "OTHERS": 26,
+    "ICE": 34107,
+    "TOTAL": 37752,
     "months": [
-     "2024-11",
      "2024-12",
      "2025-01",
      "2025-02",
@@ -84,18 +85,11 @@
      "2025-07",
      "2025-08",
      "2025-09",
-     "2025-10"
+     "2025-10",
+     "2025-11"
     ]
    },
    "monthly": [
-    {
-     "period": "2025-11",
-     "BEV": 65,
-     "PHEV": 106,
-     "HEV": 234,
-     "OTHERS": 0,
-     "TOTAL": 3579
-    },
     {
      "period": "2025-12",
      "BEV": 89,
@@ -183,6 +177,14 @@
      "HEV": 543,
      "OTHERS": 4,
      "TOTAL": 5859
+    },
+    {
+     "period": "2026-11",
+     "BEV": 168,
+     "PHEV": 456,
+     "HEV": 634,
+     "OTHERS": 0,
+     "TOTAL": 4972
     }
    ],
    "top": {
@@ -192,7 +194,7 @@
       "modelo": "SPARK EUV",
       "powertrain": "BEV",
       "label": "CHEVROLET SPARK EUV",
-      "units": 168
+      "units": 192
      },
      {
       "marca": "VOLVO",
@@ -206,24 +208,38 @@
       "modelo": "V23",
       "powertrain": "BEV",
       "label": "ICAUR V23",
-      "units": 144
+      "units": 151
      },
      {
       "marca": "CHEVROLET",
       "modelo": "CAPTIVA EV",
       "powertrain": "BEV",
       "label": "CHEVROLET CAPTIVA EV",
-      "units": 132
+      "units": 138
      },
      {
-      "marca": "BYD",
-      "modelo": "YUAN PRO",
+      "marca": "JMEV",
+      "modelo": "EV3",
       "powertrain": "BEV",
-      "label": "BYD YUAN PRO",
-      "units": 70
+      "label": "JMEV EV3",
+      "units": 73
      }
     ],
     "PHEV": [
+     {
+      "marca": "BYD",
+      "modelo": "SONG PLUS",
+      "powertrain": "PHEV",
+      "label": "BYD SONG PLUS",
+      "units": 240
+     },
+     {
+      "marca": "BYD",
+      "modelo": "YUAN PRO DM-I GS",
+      "powertrain": "PHEV",
+      "label": "BYD YUAN PRO DM-I GS",
+      "units": 196
+     },
      {
       "marca": "SOUEAST",
       "modelo": "S06",
@@ -232,32 +248,18 @@
       "units": 186
      },
      {
-      "marca": "BYD",
-      "modelo": "SONG PLUS",
+      "marca": "JETOUR",
+      "modelo": "T1 PHEV",
       "powertrain": "PHEV",
-      "label": "BYD SONG PLUS",
-      "units": 180
+      "label": "JETOUR T1 PHEV",
+      "units": 149
      },
      {
-      "marca": "BYD",
-      "modelo": "YUAN PRO DM-I GS",
+      "marca": "JETOUR",
+      "modelo": "T2",
       "powertrain": "PHEV",
-      "label": "BYD YUAN PRO DM-I GS",
-      "units": 136
-     },
-     {
-      "marca": "ICAUR",
-      "modelo": "V27",
-      "powertrain": "PHEV",
-      "label": "ICAUR V27",
-      "units": 136
-     },
-     {
-      "marca": "GREATWALL",
-      "modelo": "NEW H6 PHEV",
-      "powertrain": "PHEV",
-      "label": "GREATWALL NEW H6 PHEV",
-      "units": 128
+      "label": "JETOUR T2",
+      "units": 144
      }
     ],
     "NONPLUG": [
@@ -266,7 +268,7 @@
       "modelo": "COROLLA CROSS",
       "powertrain": "HEV",
       "label": "TOYOTA COROLLA CROSS",
-      "units": 849
+      "units": 1015
      },
      {
       "marca": "KIA",
@@ -274,6 +276,13 @@
       "powertrain": "HEV",
       "label": "KIA SPORTAGE",
       "units": 645
+     },
+     {
+      "marca": "TOYOTA",
+      "modelo": "RAV4",
+      "powertrain": "HEV",
+      "label": "TOYOTA RAV4",
+      "units": 349
      },
      {
       "marca": "HYUNDAI",
@@ -284,29 +293,22 @@
      },
      {
       "marca": "TOYOTA",
-      "modelo": "RAV4",
+      "modelo": "YARIS CROSS",
       "powertrain": "HEV",
-      "label": "TOYOTA RAV4",
-      "units": 236
-     },
-     {
-      "marca": "GREATWALL",
-      "modelo": "JOLION PRO",
-      "powertrain": "HEV",
-      "label": "GREATWALL JOLION PRO",
-      "units": 210
+      "label": "TOYOTA YARIS CROSS",
+      "units": 248
      }
     ]
    }
   },
   "all": {
    "ytd": {
-    "BEV": 1476,
-    "PHEV": 2850,
-    "HEV": 4555,
+    "BEV": 1644,
+    "PHEV": 3307,
+    "HEV": 5301,
     "OTHERS": 23,
-    "ICE": 89393,
-    "TOTAL": 98297,
+    "ICE": 98295,
+    "TOTAL": 108570,
     "months": [
      "2026-01",
      "2026-02",
@@ -317,16 +319,17 @@
      "2026-07",
      "2026-08",
      "2026-09",
-     "2026-10"
+     "2026-10",
+     "2026-11"
     ]
    },
    "prev": {
-    "BEV": 566,
-    "PHEV": 855,
-    "HEV": 1608,
-    "OTHERS": 26,
-    "ICE": 73204,
-    "TOTAL": 76259,
+    "BEV": 633,
+    "PHEV": 964,
+    "HEV": 1862,
+    "OTHERS": 27,
+    "ICE": 81603,
+    "TOTAL": 85089,
     "months": [
      "2025-01",
      "2025-02",
@@ -337,18 +340,18 @@
      "2025-07",
      "2025-08",
      "2025-09",
-     "2025-10"
+     "2025-10",
+     "2025-11"
     ]
    },
    "last12": {
-    "BEV": 1633,
-    "PHEV": 3112,
-    "HEV": 5145,
-    "OTHERS": 24,
-    "ICE": 106400,
-    "TOTAL": 116314,
+    "BEV": 1734,
+    "PHEV": 3460,
+    "HEV": 5637,
+    "OTHERS": 23,
+    "ICE": 106903,
+    "TOTAL": 117757,
     "months": [
-     "2025-11",
      "2025-12",
      "2026-01",
      "2026-02",
@@ -359,18 +362,18 @@
      "2026-07",
      "2026-08",
      "2026-09",
-     "2026-10"
+     "2026-10",
+     "2026-11"
     ]
    },
    "prev12": {
-    "BEV": 796,
-    "PHEV": 956,
-    "HEV": 1910,
-    "OTHERS": 38,
-    "ICE": 87636,
-    "TOTAL": 91336,
+    "BEV": 776,
+    "PHEV": 1030,
+    "HEV": 1969,
+    "OTHERS": 27,
+    "ICE": 89210,
+    "TOTAL": 93012,
     "months": [
-     "2024-11",
      "2024-12",
      "2025-01",
      "2025-02",
@@ -381,18 +384,11 @@
      "2025-07",
      "2025-08",
      "2025-09",
-     "2025-10"
+     "2025-10",
+     "2025-11"
     ]
    },
    "monthly": [
-    {
-     "period": "2025-11",
-     "BEV": 67,
-     "PHEV": 109,
-     "HEV": 254,
-     "OTHERS": 1,
-     "TOTAL": 8830
-    },
     {
      "period": "2025-12",
      "BEV": 90,
@@ -480,6 +476,14 @@
      "HEV": 611,
      "OTHERS": 5,
      "TOTAL": 12165
+    },
+    {
+     "period": "2026-11",
+     "BEV": 168,
+     "PHEV": 457,
+     "HEV": 746,
+     "OTHERS": 0,
+     "TOTAL": 10273
     }
    ],
    "top": {
@@ -489,7 +493,7 @@
       "modelo": "SPARK EUV",
       "powertrain": "BEV",
       "label": "CHEVROLET SPARK EUV",
-      "units": 168
+      "units": 192
      },
      {
       "marca": "VOLVO",
@@ -503,24 +507,38 @@
       "modelo": "V23",
       "powertrain": "BEV",
       "label": "ICAUR V23",
-      "units": 144
+      "units": 151
      },
      {
       "marca": "CHEVROLET",
       "modelo": "CAPTIVA EV",
       "powertrain": "BEV",
       "label": "CHEVROLET CAPTIVA EV",
-      "units": 132
+      "units": 138
      },
      {
-      "marca": "BYD",
-      "modelo": "YUAN PRO",
+      "marca": "JMEV",
+      "modelo": "EV3",
       "powertrain": "BEV",
-      "label": "BYD YUAN PRO",
-      "units": 70
+      "label": "JMEV EV3",
+      "units": 73
      }
     ],
     "PHEV": [
+     {
+      "marca": "BYD",
+      "modelo": "SONG PLUS",
+      "powertrain": "PHEV",
+      "label": "BYD SONG PLUS",
+      "units": 240
+     },
+     {
+      "marca": "BYD",
+      "modelo": "YUAN PRO DM-I GS",
+      "powertrain": "PHEV",
+      "label": "BYD YUAN PRO DM-I GS",
+      "units": 196
+     },
      {
       "marca": "SOUEAST",
       "modelo": "S06",
@@ -529,32 +547,18 @@
       "units": 186
      },
      {
-      "marca": "BYD",
-      "modelo": "SONG PLUS",
+      "marca": "JETOUR",
+      "modelo": "T1 PHEV",
       "powertrain": "PHEV",
-      "label": "BYD SONG PLUS",
-      "units": 180
+      "label": "JETOUR T1 PHEV",
+      "units": 149
      },
      {
-      "marca": "BYD",
-      "modelo": "YUAN PRO DM-I GS",
+      "marca": "JETOUR",
+      "modelo": "T2",
       "powertrain": "PHEV",
-      "label": "BYD YUAN PRO DM-I GS",
-      "units": 136
-     },
-     {
-      "marca": "ICAUR",
-      "modelo": "V27",
-      "powertrain": "PHEV",
-      "label": "ICAUR V27",
-      "units": 136
-     },
-     {
-      "marca": "GREATWALL",
-      "modelo": "NEW H6 PHEV",
-      "powertrain": "PHEV",
-      "label": "GREATWALL NEW H6 PHEV",
-      "units": 128
+      "label": "JETOUR T2",
+      "units": 144
      }
     ],
     "NONPLUG": [
@@ -563,7 +567,7 @@
       "modelo": "COROLLA CROSS",
       "powertrain": "HEV",
       "label": "TOYOTA COROLLA CROSS",
-      "units": 851
+      "units": 1017
      },
      {
       "marca": "KIA",
@@ -571,6 +575,13 @@
       "powertrain": "HEV",
       "label": "KIA SPORTAGE",
       "units": 645
+     },
+     {
+      "marca": "TOYOTA",
+      "modelo": "RAV4",
+      "powertrain": "HEV",
+      "label": "TOYOTA RAV4",
+      "units": 350
      },
      {
       "marca": "HYUNDAI",
@@ -581,17 +592,10 @@
      },
      {
       "marca": "TOYOTA",
-      "modelo": "RAV4",
+      "modelo": "YARIS CROSS",
       "powertrain": "HEV",
-      "label": "TOYOTA RAV4",
-      "units": 237
-     },
-     {
-      "marca": "GREATWALL",
-      "modelo": "JOLION PRO",
-      "powertrain": "HEV",
-      "label": "GREATWALL JOLION PRO",
-      "units": 210
+      "label": "TOYOTA YARIS CROSS",
+      "units": 248
      }
     ]
    }
