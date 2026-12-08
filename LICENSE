@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Data note: the MIT License above covers the code of this repository. The
-vehicle import data under data/ is compiled from the open data of the
-Dirección Nacional de Aduanas del Paraguay (datosabiertos.aduana.gov.py) and
-remains subject to the terms of that source.
