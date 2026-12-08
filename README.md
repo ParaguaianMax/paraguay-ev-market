@@ -71,4 +71,4 @@ python3 -m http.server 8080
 
 ## Licencia
 
-Código del sitio: uso libre. Datos: Aduana Nacional del Paraguay (datos abiertos).
+Código del sitio: licencia MIT (ver [LICENSE](LICENSE)). Datos: Aduana Nacional del Paraguay (datos abiertos), sujetos a las condiciones de la fuente.
