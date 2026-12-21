@@ -272,7 +272,7 @@ O sistema é plano. A profundidade vem de camadas tonais e de filetes, não de s
 
 **Favicon.** Hoje o site usa um favicon vazio (\`data:,\`). O favicon novo segue o padrão editorial:
 - Quadrado de papel {colors.canvas} com contorno de 2 unidades na cor da tinta {colors.ink} e cantos levemente arredondados (raio 6 em \`viewBox="0 0 64 64"\`).
-- Filete superior na cor da tinta, como o filete que abre os blocos do site.
+- Barra superior dividida em três trechos lado a lado (vermelho `#c82829`, branco {colors.surface} com contorno sutil `#d4d2cb` e azul {colors.primary}), referência discreta às cores da bandeira do Paraguai que mantém leitura em 16 px.
 - Monograma "EV" geométrico: o **E** na tinta {colors.ink} e o **V** no verde BEV {colors.bev}, que liga o ícone aos eletrificados.
 - Arquivos: \`favicon.svg\`, \`favicon-32.png\` (32×32, cantos transparentes), \`favicon-180.png\` (180×180, apple-touch-icon, sem transparência) e \`favicon-512.png\` (512×512). Conferido em 16, 32 e 64 px sobre fundo claro e escuro de aba.
 - O contorno na cor da tinta some contra o fundo escuro da aba, mas o quadrado de papel continua separando o ícone.
