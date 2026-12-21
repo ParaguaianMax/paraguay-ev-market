@@ -174,7 +174,17 @@
     nuevosEmptyHtml: emptyStatusHtml,
   });
 
+  function applyUrlCorte() {
+    try {
+      const q = new URLSearchParams(location.search);
+      const c = (q.get("corte") || "").toLowerCase();
+      if (c === "all" || c === "todos") setAllVehicles(true, { silent: true });
+      else if (c === "0km" || c === "nuevo") setAllVehicles(false, { silent: true });
+    } catch (e) {}
+  }
+
   function boot() {
+    applyUrlCorte();
     mountNuevosToggle();
     syncToggleUI();
   }

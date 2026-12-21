@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Paraguay EV Market">
+  <title>Paraguay EV Market</title>
+  <!-- Papel quente com filete na cor da tinta; E na tinta, V no verde BEV -->
+  <rect x="1" y="1" width="62" height="62" rx="6" fill="#fdfdfc" stroke="#1a1a18" stroke-width="2"/>
+  <rect x="9" y="9" width="46" height="3" fill="#1a1a18"/>
+  <!-- E -->
+  <path fill="#1a1a18" d="M9 21h19v5H15v6.5h11v5H15V44h13v5H9z"/>
+  <!-- V -->
+  <path fill="#0f7a3a" d="M32 21h6.2l5.3 19.2L48.8 21H55L46.6 49h-6.2z"/>
+</svg>

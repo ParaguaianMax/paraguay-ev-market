@@ -2,10 +2,28 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="img/favicon-180.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="page_home"></title>
-  <meta name="description" content="Mercado de híbridos y eléctricos en Paraguay vs total e ICE. Datos abiertos Aduana PY." />
+  <title data-i18n="page_home">Autos eléctricos e híbridos en Paraguay — Ventas y cargadores | EV Paraguay</title>
+  <meta name="description" content="Mercado de autos eléctricos e híbridos en Paraguay: participación BEV, PHEV, REEV y HEV, marcas más vendidas y mapa de cargadores DC. Datos abiertos de la Aduana Nacional." />
+  <link rel="canonical" href="https://paraguaianmax.github.io/paraguay-ev-market/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Paraguay EV Market" />
+  <meta property="og:locale" content="es_PY" />
+  <meta property="og:title" content="Autos eléctricos e híbridos en Paraguay — Ventas y cargadores | EV Paraguay" />
+  <meta property="og:description" content="Mercado de autos eléctricos e híbridos en Paraguay: participación BEV, PHEV, REEV y HEV, marcas más vendidas y mapa de cargadores DC. Datos abiertos de la Aduana Nacional." />
+  <meta property="og:url" content="https://paraguaianmax.github.io/paraguay-ev-market/" />
+  <meta property="og:image" content="https://paraguaianmax.github.io/paraguay-ev-market/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paraguay EV Market: mercado híbrido / eléctrico en Paraguay" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://paraguaianmax.github.io/paraguay-ev-market/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Paraguay EV Market: mercado híbrido / eléctrico en Paraguay" />
+  <meta name="twitter:title" content="Autos eléctricos e híbridos en Paraguay — Ventas y cargadores | EV Paraguay" />
+  <meta name="twitter:description" content="Mercado de autos eléctricos e híbridos en Paraguay: participación BEV, PHEV, REEV y HEV, marcas más vendidas y mapa de cargadores DC. Datos abiertos de la Aduana Nacional." />
   <meta name="theme-color" content="#fdfdfc" />
   <script>
   (function () {
@@ -52,15 +70,69 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="css/style.css?v=20261203c" />
-  <link rel="stylesheet" href="css/variant.css?v=20261203c" />
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-  <script src="js/chart-click.js?v=20261203c" defer></script>
-  <script src="js/i18n.js?v=20261203c" defer></script>
-  <script src="js/i18n-variant.js?v=20261203c" defer></script>
-<script src="js/load-csv.js?v=20261203c" defer></script>
-  <script src="js/charts.js?v=20261203c" defer></script>
-  <script src="js/nuevos.js?v=20261203c" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261221a" />
+  <link rel="stylesheet" href="css/variant.css?v=20261221a" />
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" defer></script>
+  <script src="js/chart-click.js?v=20261221a" defer></script>
+  <script src="js/i18n.js?v=20261221a" defer></script>
+  <script src="js/i18n-variant.js?v=20261221a" defer></script>
+<script src="js/load-csv.js?v=20261221a" defer></script>
+  <script src="js/charts.js?v=20261221a" defer></script>
+  <script src="js/nuevos.js?v=20261221a" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Paraguay EV Market",
+        "url": "https://paraguaianmax.github.io/paraguay-ev-market/",
+        "inLanguage": ["es", "pt", "en"],
+        "description": "Datos abiertos sobre importaciones de autos eléctricos e híbridos y red de cargadores DC en Paraguay."
+      },
+      {
+        "@type": "Dataset",
+        "name": "Mercado de autos eléctricos e híbridos y cargadores DC en Paraguay",
+        "description": "Serie mensual de importaciones de vehículos livianos en Paraguay por motorización (BEV, PHEV, REEV, HEV, mild e ICE) y mapa de cargadores rápidos DC.",
+        "url": "https://paraguaianmax.github.io/paraguay-ev-market/",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "temporalCoverage": "2022-01/2026-11",
+        "spatialCoverage": {
+          "@type": "Place",
+          "name": "Paraguay"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "ParaguaianMax",
+          "url": "https://github.com/ParaguaianMax"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/Paraguay.csv"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/Paraguay_models.csv"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/chargers-dc.csv"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/summary.json"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site">
@@ -154,9 +226,15 @@
       </a>
       <a class="card" href="pages/carga.html">
         <h3 data-i18n="card_chargers">Cargadores DC</h3>
-        <p id="card-chargers-desc" data-i18n="card_chargers_desc">PlugShare, 2 oct 2026.</p>
+        <p id="card-chargers-desc" data-i18n="card_chargers_desc">PlugShare, 17 dic 2026.</p>
       </a>
     </div>
+
+
+    <section class="editorial-summary" aria-label="Resumen de datos del mercado eléctrico en Paraguay">
+      <h2>Paraguay EV Market · Datos clave (ene–nov 2026, 0 km)</h2>
+      <p>Entre enero y noviembre de 2026 se importaron 49.906 vehículos livianos 0 km en Paraguay según datos abiertos de la Aduana Nacional: 1.625 autos 100% eléctricos BEV (3,3%), 3.301 híbridos enchufables PHEV y REEV (6,6%) y 4.814 híbridos no enchufables HEV (9,6%). La infraestructura pública activa de carga rápida DC relevada en PlugShare suma 65 ubicaciones con 128 conectores (82 CCS2, 26 CHAdeMO y 20 GB/T).</p>
+    </section>
 
   </main>
 
@@ -185,6 +263,23 @@
       const periodNote = document.getElementById("home-period-note");
       let S = null;
       let mode = "ytd"; // "ytd" (default) | "month" = latest month vs the previous one
+      try {
+        const qp = new URLSearchParams(location.search);
+        if (qp.get("periodo") === "month") mode = "month";
+        if (qp.get("hev") === "1") localStorage.setItem("pyev-home-bp-hev", "1");
+        else if (qp.get("hev") === "0") localStorage.removeItem("pyev-home-bp-hev");
+      } catch (e) {}
+      function syncHomeUrl() {
+        try {
+          const q = new URLSearchParams();
+          if (mode !== "ytd") q.set("periodo", mode);
+          if (condKey() === "all") q.set("corte", "all");
+          if (bpHev()) q.set("hev", "1");
+          const qs = q.toString();
+          const next = qs ? location.pathname + "?" + qs + location.hash : location.pathname + location.hash;
+          if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
+        } catch (e) {}
+      }
       let drawSeq = 0;
       const monthCache = {};
       const esc = (v) => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -366,7 +461,11 @@
             [topBev, topPhev, topNon].forEach((el) => { el.innerHTML = '<li class="status error">' + PYEV.t("month_lists_error") + "</li>"; });
           });
         }
-        if (chargerDesc) chargerDesc.textContent = PYEV.t("card_chargers_counts", { plugs: PYEV.fmtInt(c.plugs), sites: PYEV.fmtInt(c.sites) });
+        if (chargerDesc) {
+          chargerDesc.dataset.hasCounts = "1";
+          chargerDesc.textContent = PYEV.t("card_chargers_counts", { plugs: PYEV.fmtInt(c.plugs), sites: PYEV.fmtInt(c.sites), date: PYEV.plugshareDateLabel() });
+        }
+        syncHomeUrl();
       }
 
       // "Ver ranking completo" opens Marcas y modelos on the Top 5 cut: year to date
@@ -387,6 +486,8 @@
         const res = await fetch("data/summary.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(res.status);
         S = await res.json();
+        const chIso = (S.chargers && S.chargers.updated) || (S.generated ? String(S.generated).slice(0, 10) : "");
+        if (chIso && PYEV.setPlugshareDate) PYEV.setPlugshareDate(chIso);
         setRankLinks();
         draw();
       } catch (e) {

@@ -2,10 +2,28 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../img/favicon-180.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="page_mercado">Mercado | Paraguay EV Market</title>
-  <meta name="description" content="Participación y unidades del mercado de vehículos livianos en Paraguay." />
+  <title data-i18n="page_mercado">Mercado de autos eléctricos e híbridos en Paraguay — Participación y volúmenes | EV Paraguay</title>
+  <meta name="description" content="Evolución mensual y anual del mercado de vehículos eléctricos e híbridos en Paraguay: participación BEV, PHEV, REEV, HEV e ICE y trayectorias de adopción." />
+  <link rel="canonical" href="https://paraguaianmax.github.io/paraguay-ev-market/pages/mercado.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Paraguay EV Market" />
+  <meta property="og:locale" content="es_PY" />
+  <meta property="og:title" content="Mercado de autos eléctricos e híbridos en Paraguay — Participación y volúmenes | EV Paraguay" />
+  <meta property="og:description" content="Evolución mensual y anual del mercado de vehículos eléctricos e híbridos en Paraguay: participación BEV, PHEV, REEV, HEV e ICE y trayectorias de adopción." />
+  <meta property="og:url" content="https://paraguaianmax.github.io/paraguay-ev-market/pages/mercado.html" />
+  <meta property="og:image" content="https://paraguaianmax.github.io/paraguay-ev-market/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paraguay EV Market: mercado híbrido / eléctrico en Paraguay" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://paraguaianmax.github.io/paraguay-ev-market/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Paraguay EV Market: mercado híbrido / eléctrico en Paraguay" />
+  <meta name="twitter:title" content="Mercado de autos eléctricos e híbridos en Paraguay — Participación y volúmenes | EV Paraguay" />
+  <meta name="twitter:description" content="Evolución mensual y anual del mercado de vehículos eléctricos e híbridos en Paraguay: participación BEV, PHEV, REEV, HEV e ICE y trayectorias de adopción." />
   <meta name="theme-color" content="#fdfdfc" />
   <script>
   (function () {
@@ -44,17 +62,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=20261203c" />
-  <link rel="stylesheet" href="../css/variant.css?v=20261203c" />
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-  <script src="../js/chart-click.js?v=20261203c" defer></script>
-  <script src="../js/i18n.js?v=20261203c" defer></script>
-  <script src="../js/i18n-variant.js?v=20261203c" defer></script>
-  <script src="../js/load-csv.js?v=20261203c" defer></script>
-  <script src="../js/charts.js?v=20261203c" defer></script>
-  <script src="../js/models.js?v=20261203c" defer></script>
-  <script src="../js/nuevos.js?v=20261203c" defer></script>
-  <script src="../js/trajectories.js?v=20261203c" defer></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261221a" />
+  <link rel="stylesheet" href="../css/variant.css?v=20261221a" />
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" defer></script>
+  <script src="../js/chart-click.js?v=20261221a" defer></script>
+  <script src="../js/i18n.js?v=20261221a" defer></script>
+  <script src="../js/i18n-variant.js?v=20261221a" defer></script>
+  <script src="../js/load-csv.js?v=20261221a" defer></script>
+  <script src="../js/charts.js?v=20261221a" defer></script>
+  <script src="../js/models.js?v=20261221a" defer></script>
+  <script src="../js/nuevos.js?v=20261221a" defer></script>
+  <script src="../js/trajectories.js?v=20261221a" defer></script>
 </head><body>
   <header class="site">
     <div class="wrap">
@@ -79,7 +97,6 @@
   <main class="wrap">
     <h1 data-i18n="mercado_title">Mercado</h1>
     <div class="nuevos-banner" data-nuevos-note hidden></div>
-    <p class="chart-foot reev-note" data-reev-note="../data/summary.json" hidden></p>
     <div id="headline" class="pt-headline"><div class="status" data-i18n="loading">Cargando…</div></div>
 
     <section id="trayectorias" class="section-anchor">
@@ -150,6 +167,22 @@
       const elecModeBtns = document.querySelectorAll("[data-elec-mode]");
       let shareView = "elec";
       let electrifiedMode = "all";
+      try {
+        const qp = new URLSearchParams(location.search);
+        if (["elec", "ice", "bev"].includes(qp.get("vista"))) shareView = qp.get("vista");
+        if (qp.get("elec") === "hev") electrifiedMode = "hev";
+      } catch (e) {}
+      function syncMercadoUrl() {
+        try {
+          const q = new URLSearchParams();
+          if (PYEV.isAllVehicles && PYEV.isAllVehicles()) q.set("corte", "all");
+          if (shareView !== "elec") q.set("vista", shareView);
+          if (electrifiedMode !== "all") q.set("elec", electrifiedMode);
+          const qs = q.toString();
+          const next = qs ? location.pathname + "?" + qs + location.hash : location.pathname + location.hash;
+          if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
+        } catch (e) {}
+      }
       let allRows = [];
       let rows = [];
       function syncView() {
@@ -169,6 +202,7 @@
       viewBtns.forEach((btn) => btn.addEventListener("click", () => {
         shareView = btn.dataset.shareView;
         syncView();
+        syncMercadoUrl();
         if (rows.length) PYEVCharts.shareChart(el, rows, shareOpts());
       }));
       elecModeBtns.forEach((btn) => btn.addEventListener("click", () => {
@@ -199,7 +233,18 @@
           // Plotly does not clear the "Cargando…" placeholder by itself.
           [el, elElec, elExtra].forEach((n) => { if (!n.data) n.innerHTML = ""; });
           PYEVCharts.shareChart(el, rows, shareOpts());
-          PYEVCharts.renderAnnualTable(annual, rows);
+          let annualRows = rows;
+          if (globalThis.PYEVModels && PYEVModels.loadParaguayModels) {
+            const modelRes = await PYEVModels.loadParaguayModels();
+            let modelRows = PYEVModels.marketSeriesRows(modelRes.rows || []);
+            if (PYEV.isNuevosOnly && PYEV.isNuevosOnly()) {
+              modelRows = PYEVModels.filterModels(modelRows, { condicion: "nuevo" });
+            }
+            const reev = PYEVModels.reevByPeriod(modelRows);
+            annualRows = rows.map((r) => Object.assign({}, r, { REEV: reev[r.period] || 0 }));
+          }
+          PYEVCharts.renderAnnualTable(annual, annualRows);
+          syncMercadoUrl();
           elecModeBtns.forEach((btn) => {
             const on = btn.dataset.elecMode === electrifiedMode;
             btn.classList.toggle("active", on);

@@ -2,10 +2,28 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../img/favicon-180.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="page_chargers">Carga | Paraguay EV Market</title>
-  <meta name="description" content="Red de cargadores DC en Paraguay (CCS2, CHAdeMO y GB/T). Inventario basado en PlugShare." />
+  <title data-i18n="page_chargers">Dónde cargar un auto eléctrico en Paraguay — Mapa de cargadores DC | EV Paraguay</title>
+  <meta name="description" content="Dónde cargar un auto eléctrico en Paraguay: mapa interactivo de cargadores rápidos DC (CCS2, GB/T y CHAdeMO), potencia en kW, redes operadoras e historial de crecimiento." />
+  <link rel="canonical" href="https://paraguaianmax.github.io/paraguay-ev-market/pages/carga.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Paraguay EV Market" />
+  <meta property="og:locale" content="es_PY" />
+  <meta property="og:title" content="Dónde cargar un auto eléctrico en Paraguay — Mapa de cargadores DC | EV Paraguay" />
+  <meta property="og:description" content="Dónde cargar un auto eléctrico en Paraguay: mapa interactivo de cargadores rápidos DC (CCS2, GB/T y CHAdeMO), potencia en kW, redes operadoras e historial de crecimiento." />
+  <meta property="og:url" content="https://paraguaianmax.github.io/paraguay-ev-market/pages/carga.html" />
+  <meta property="og:image" content="https://paraguaianmax.github.io/paraguay-ev-market/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paraguay EV Market: mercado híbrido / eléctrico en Paraguay" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://paraguaianmax.github.io/paraguay-ev-market/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Paraguay EV Market: mercado híbrido / eléctrico en Paraguay" />
+  <meta name="twitter:title" content="Dónde cargar un auto eléctrico en Paraguay — Mapa de cargadores DC | EV Paraguay" />
+  <meta name="twitter:description" content="Dónde cargar un auto eléctrico en Paraguay: mapa interactivo de cargadores rápidos DC (CCS2, GB/T y CHAdeMO), potencia en kW, redes operadoras e historial de crecimiento." />
   <meta name="theme-color" content="#fdfdfc" />
   <script>
   (function () {
@@ -45,15 +63,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <link rel="stylesheet" href="../css/style.css?v=20261203c" />
-  <link rel="stylesheet" href="../css/variant.css?v=20261203c" />
+  <link rel="stylesheet" href="../css/style.css?v=20261221a" />
+  <link rel="stylesheet" href="../css/variant.css?v=20261221a" />
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
-  <script src="../js/chart-click.js?v=20261203c" defer></script>
-  <script src="../js/i18n.js?v=20261203c" defer></script>
-  <script src="../js/load-csv.js?v=20261203c" defer></script>
-  <script src="../js/chargers.js?v=20261203c" defer></script>
+  <script src="https://cdn.plot.ly/plotly-basic-2.35.2.min.js" defer></script>
+  <script src="../js/chart-click.js?v=20261221a" defer></script>
+  <script src="../js/i18n.js?v=20261221a" defer></script>
+  <script src="../js/load-csv.js?v=20261221a" defer></script>
+  <script src="../js/chargers.js?v=20261221a" defer></script>
 </head><body>
   <header class="site">
     <div class="wrap">
@@ -154,7 +172,7 @@
   </main>
   <footer class="site">
     <div class="wrap">
-      <div><span data-i18n="source_plugshare">Datos: PlugShare · actualización 2 oct 2026.</span> · <a href="datos.html#fuente" data-i18n="nav_datos">Datos y método</a> · <a href="https://github.com/ParaguaianMax/paraguay-ev-market">GitHub</a></div>
+      <div><span data-i18n="source_plugshare">Datos: PlugShare · actualización 17 dic 2026.</span> · <a href="datos.html#fuente" data-i18n="nav_datos">Datos y método</a> · <a href="https://github.com/ParaguaianMax/paraguay-ev-market">GitHub</a></div>
     </div>
   </footer>
 
@@ -171,13 +189,17 @@
       const breakdownEl = document.getElementById("breakdown");
       // Two synced copies of the access switch: top bar and above the table.
       const accessLabels = Array.from(document.querySelectorAll("[data-access-toggle]"));
-      // Links (e.g. from Inicio) can open a mode: ?acceso=publico|todo.
+      // URL parameters: ?acceso=publico|todo&banda=...&q=...
+      let initBand = "";
+      let initQ = "";
       try {
-        const qa = new URLSearchParams(location.search).get("acceso");
+        const qp = new URLSearchParams(location.search);
+        const qa = qp.get("acceso");
         if (qa === "publico" || qa === "todo") {
           PYEVChargers.setAccessMode(qa === "todo" ? "all" : "public");
-          history.replaceState(null, "", location.pathname + location.hash);
         }
+        initBand = qp.get("banda") || "";
+        initQ = qp.get("q") || "";
       } catch (e) {}
       let mode = PYEVChargers.getAccessMode();
       const fBand = document.getElementById("f-band");
@@ -234,7 +256,21 @@
         return rows;
       }
 
+      function syncCargaUrl() {
+        try {
+          const q = new URLSearchParams();
+          if (mode === "all") q.set("acceso", "todo");
+          if (fBand && fBand.value && fBand.value !== "all") q.set("banda", fBand.value);
+          const qVal = fQ ? fQ.value.trim() : "";
+          if (qVal) q.set("q", qVal);
+          const qs = q.toString();
+          const next = qs ? location.pathname + "?" + qs + location.hash : location.pathname + location.hash;
+          if (next !== location.pathname + location.search + location.hash) history.replaceState(null, "", next);
+        } catch (e) {}
+      }
+
       function refresh() {
+        syncCargaUrl();
         const mapRows = bandRows();
         const mapPins = PYEVChargers.filterByApp(mapRows, fApp ? fApp.value : "all");
         if (mapApi) {
@@ -304,6 +340,8 @@
           opt.textContent = a;
           fApp.appendChild(opt);
         });
+        if (initBand && Array.from(fBand.options).some((o) => o.value === initBand)) fBand.value = initBand;
+        if (initQ && fQ) fQ.value = initQ;
         mapApi = PYEVChargers.initMap(mapEl, all);
         function setMode(next, anchorEl) {
           // Keep the switch that was used at the same spot on screen: content

@@ -69,8 +69,8 @@
     } catch (e) {}
   }
 
-  /** ?periodo=month|year|ytd&anio=YYYY&pt=bev|plugin|hev|all (links from Inicio). */
-  function applyUrlScope() {
+  /** ?periodo=month|year|ytd&mes=YYYY-MM&anio=YYYY&corte=all|nuevo|usado&pt=bev,plugin,hev&q=...&top=all */
+  function applyUrlScope(searchInput) {
     let q;
     try {
       q = new URLSearchParams(location.search);
@@ -78,15 +78,31 @@
       return;
     }
     const periodo = q.get("periodo");
+    const mes = q.get("mes");
     const anio = q.get("anio");
     const pt = q.get("pt");
-    if (!periodo && !anio && !pt) return;
+    const corte = (q.get("corte") || "").toLowerCase();
+    const top = q.get("top");
+    const qStr = q.get("q");
     if (["month", "year", "ytd"].includes(periodo)) ssSet(MODE_KEY, periodo);
+    if (/^\d{4}-\d{2}$/.test(mes || "")) ssSet(MONTH_KEY, mes);
     if (/^\d{4}$/.test(anio || "")) ssSet(YEAR_KEY, anio);
-    if (pt === "all" || PT_SPECIFIC.includes(pt)) lsSet(PT_KEY, pt);
-    try {
-      history.replaceState(null, "", location.pathname + location.hash);
-    } catch (e) {}
+    if (pt) {
+      const clean = pt === "all" ? "all" : pt.split(",").map((s) => s.trim()).filter((s) => PT_SPECIFIC.includes(s)).join(",");
+      if (clean) lsSet(PT_KEY, clean);
+    }
+    if (corte === "all" || corte === "todos") {
+      lsSet(COND_KEY, "all");
+      lsSet(ALL_VEHICLES_KEY, "1");
+    } else if (corte === "usado") {
+      lsSet(COND_KEY, "usado");
+      lsSet(ALL_VEHICLES_KEY, "1");
+    } else if (corte === "0km" || corte === "nuevo") {
+      lsSet(COND_KEY, "nuevo");
+      lsSet(ALL_VEHICLES_KEY, "0");
+    }
+    if (top === "all" || top === "20") lsSet(TOP_KEY, top);
+    if (qStr && searchInput) searchInput.value = qStr;
   }
 
   function loadPtSet() {
@@ -365,6 +381,64 @@
       });
     }
     bindEditionClicks(modelTable, "main");
+    let allModelRows = [];
+    let marketRows = [];
+    let lastBrands = [];
+    let lastModels = [];
+    let brandSort = { key: "rank", dir: "asc" };
+    let modelSort = { key: "rank", dir: "asc" };
+    const brandExportBtn = document.getElementById("volBrandExport");
+    const modelExportBtn = document.getElementById("volModelExport");
+
+    if (brandTable) {
+      brandTable.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button.th-sort[data-sort-key]");
+        if (!btn) return;
+        toggleSort(brandSort, btn.dataset.sortKey);
+        paintBrandTable();
+      });
+    }
+    if (modelTable) {
+      modelTable.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("button.th-sort[data-sort-key]");
+        if (!btn) return;
+        ev.stopPropagation();
+        toggleSort(modelSort, btn.dataset.sortKey);
+        paintModelTable();
+      });
+    }
+    if (brandExportBtn) {
+      brandExportBtn.addEventListener("click", () => {
+        const sorted = sortBrandsList(lastBrands, brandSort);
+        const grand = periodTotal || sorted.reduce((a, b) => a + b.total, 0);
+        const cols = ["BEV", "PHEV", "REEV", "HEV", "OTHERS", "ICE"];
+        const headers = ["#", t("models_col_brand"), "BEV", "PHEV", t("reev_col"), "HEV", t("mild_col"), "ICE", t("total"), "%"];
+        const rows = sorted.map((b, i) => [
+          b.rank || i + 1,
+          b.marca,
+          ...cols.map((c) => (b.byPt && b.byPt[c]) || 0),
+          b.total || 0,
+          grand ? ((100 * (b.total || 0)) / grand).toFixed(1) + "%" : "",
+        ]);
+        downloadCsv("paraguay-ev-marcas-" + periodSlug() + ".csv", headers, rows);
+      });
+    }
+    if (modelExportBtn) {
+      modelExportBtn.addEventListener("click", () => {
+        const sorted = sortModelsList(lastModels, modelSort);
+        const grand = periodTotal || 0;
+        const headers = ["#", t("models_col_brand"), t("models_col_model"), t("models_col_pt"), t("units"), "%"];
+        const rows = sorted.map((m, i) => [
+          m.rank || i + 1,
+          m.marca,
+          m.modelo,
+          m.powertrain,
+          m.total || 0,
+          grand ? ((100 * (m.total || 0)) / grand).toFixed(1) + "%" : "",
+        ]);
+        downloadCsv("paraguay-ev-modelos-" + periodSlug() + ".csv", headers, rows);
+      });
+    }
     if (searchInput) {
       searchInput.addEventListener("input", () => draw());
     }
@@ -372,15 +446,89 @@
       if (ev.key === "Escape") closePickers();
     });
 
-    let allModelRows = [];
-    let marketRows = [];
-    let lastModels = [];
+
+    function toggleSort(state, key) {
+      if (state.key === key) {
+        state.dir = state.dir === "asc" ? "desc" : "asc";
+      } else {
+        state.key = key;
+        state.dir = (key === "rank" || key === "marca" || key === "modelo" || key === "powertrain") ? "asc" : "desc";
+      }
+    }
+    function sortBrandsList(list, s) {
+      const mul = s.dir === "asc" ? 1 : -1;
+      return list.slice().sort((a, b) => {
+        if (s.key === "marca") return mul * String(a.marca || "").localeCompare(String(b.marca || ""));
+        let va, vb;
+        if (s.key === "rank") { va = a.rank || 0; vb = b.rank || 0; }
+        else if (s.key === "total" || s.key === "pct") { va = a.total || 0; vb = b.total || 0; }
+        else { va = (a.byPt && a.byPt[s.key]) || 0; vb = (b.byPt && b.byPt[s.key]) || 0; }
+        if (va !== vb) return mul * (va - vb);
+        return (a.rank || 0) - (b.rank || 0);
+      });
+    }
+    function sortModelsList(list, s) {
+      const mul = s.dir === "asc" ? 1 : -1;
+      return list.slice().sort((a, b) => {
+        if (s.key === "marca") return mul * String(a.marca || "").localeCompare(String(b.marca || "")) || ((a.rank || 0) - (b.rank || 0));
+        if (s.key === "modelo") return mul * String(a.modelo || "").localeCompare(String(b.modelo || "")) || ((a.rank || 0) - (b.rank || 0));
+        if (s.key === "powertrain") return mul * String(a.powertrain || "").localeCompare(String(b.powertrain || "")) || ((a.rank || 0) - (b.rank || 0));
+        const va = s.key === "rank" ? (a.rank || 0) : (a.total || 0);
+        const vb = s.key === "rank" ? (b.rank || 0) : (b.total || 0);
+        if (va !== vb) return mul * (va - vb);
+        return (a.rank || 0) - (b.rank || 0);
+      });
+    }
+    function csvCell(v) {
+      const s = String(v == null ? "" : v);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+    function downloadCsv(filename, headers, rows) {
+      const lines = [headers.map(csvCell).join(",")].concat(rows.map((r) => r.map(csvCell).join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function periodSlug() {
+      if (mode === "month") return selectedMonthPeriod() || "month";
+      const y = (yearSel && yearSel.value) || "";
+      return mode + (y ? "-" + y : "");
+    }
+    function syncUrl() {
+      try {
+        const q = new URLSearchParams();
+        if (mode !== "ytd") q.set("periodo", mode);
+        if (mode === "month" && selectedMonthPeriod()) {
+          const latestM = monthSel && monthSel.options.length ? (monthYearSel.options[0].value + "-" + monthSel.options[0].value) : "";
+          if (selectedMonthPeriod() !== latestM) q.set("mes", selectedMonthPeriod());
+        } else if (yearSel && yearSel.value && yearSel.options.length && yearSel.value !== yearSel.options[0].value) {
+          q.set("anio", yearSel.value);
+        }
+        if (condMode === "all") q.set("corte", "all");
+        else if (condMode === "usado") q.set("corte", "usado");
+        if (ptSet.size) q.set("pt", PT_SPECIFIC.filter((k) => ptSet.has(k)).join(","));
+        const qVal = searchInput ? searchInput.value.trim() : "";
+        if (qVal) q.set("q", qVal);
+        if (topLimit === "all") q.set("top", "all");
+        const qs = q.toString();
+        const next = qs ? location.pathname + "?" + qs + location.hash : location.pathname + location.hash;
+        if (next !== location.pathname + location.search + location.hash) {
+          history.replaceState(null, "", next);
+        }
+      } catch (e) {}
+    }
     let periodTotal = 0;
     const expandedModels = new Set();
     let plotGen = 0;
     let modelClickBound = null;
+    applyUrlScope(searchInput);
     let topLimit = lsGet(TOP_KEY) === "all" ? "all" : "20";
-    applyUrlScope();
     let mode = ssGet(MODE_KEY) || "ytd";
     if (!["month", "year", "ytd"].includes(mode)) mode = "ytd";
     let ptSet = loadPtSet();
@@ -721,24 +869,35 @@
         modelChart.innerHTML = "";
         modelChart._pyevPlotPromise = PYEVModels.renderTopModelChart(modelChart, models);
       }
-      const tableOpts = {
+      lastBrands = brands;
+      paintBrandTable();
+      lastModels = models;
+      paintModelTable();
+      if (brandExportBtn) brandExportBtn.disabled = !brands.length;
+      if (modelExportBtn) modelExportBtn.disabled = !models.length;
+      bindModelChartClicks(models);
+      renderHeadline(periodRows);
+      syncUrl();
+    }
+
+    function paintBrandTable() {
+      const sorted = sortBrandsList(lastBrands, brandSort);
+      PYEVModels.renderTopBrandTable(brandTable, sorted, {
         grand: periodTotal,
         showGroupTotals: ptSet.size >= 2,
         columns: !!(brandTable && brandTable.dataset.columns === "1"),
-      };
-      PYEVModels.renderTopBrandTable(brandTable, brands, tableOpts);
-      lastModels = models;
-      paintModelTable();
-      bindModelChartClicks(models);
-      renderHeadline(periodRows);
+        sort: brandSort,
+      });
     }
 
     function paintModelTable() {
+      const sorted = sortModelsList(lastModels, modelSort);
       // Model rows are single-powertrain, so no per-model Total line.
-      PYEVModels.renderTopModelTable(modelTable, lastModels, {
+      PYEVModels.renderTopModelTable(modelTable, sorted, {
         grand: periodTotal,
         showGroupTotals: false,
         expandedModels,
+        sort: modelSort,
       });
     }
     function queryTokens() {

@@ -12,25 +12,25 @@ colors:
   line-3: "#ece9e3"
   ink: "#1a1a18"
   muted: "#55534c"
-  muted-2: "#8a877e"
+  muted-2: "#726f68"
   primary: "#1d4f91"
   primary-wash: "#eaf0f8"
-  ok: "#3f7d52"
+  ok: "#3e7a50"
   ok-wash: "#eef6f0"
   danger: "#b5451b"
   bev: "#0f7a3a"
   bev-ink: "#0f7a3a"
   bev-wash: "#e3f3e9"
-  phev: "#82b02a"
+  phev: "#749d26"
   phev-ink: "#557a12"
   phev-wash: "#f1f7e1"
-  reev: "#b3c43a"
+  reev: "#8b982d"
   reev-ink: "#5c6a10"
   reev-wash: "#f3f7d4"
-  hev: "#c8650f"
+  hev: "#b75c0e"
   hev-ink: "#a14f06"
   hev-wash: "#fbeee0"
-  mild: "#dd9a2b"
+  mild: "#bf8525"
   mild-ink: "#8f5c0c"
   mild-wash: "#fbf2e0"
   ice: "#6b6860"
@@ -48,7 +48,7 @@ colors:
   line-3-dark: "#2d2c29"
   ink-dark: "#ecebe6"
   muted-dark: "#aeaba2"
-  muted-2-dark: "#85827a"
+  muted-2-dark: "#8c8a82"
   primary-dark: "#86acdd"
   primary-wash-dark: "#1c2a3d"
   ok-dark: "#6fb585"
@@ -141,7 +141,9 @@ spacing:
 
 # Design System: Paraguay EV Market
 
-> **Rascunho para aprovação do Max.** Extraído só para leitura do repositório \`ParaguaianMax/paraguay-ev-market\` (commit \`3768791\`, 17/12/2026 15:18, hora de Asunción) e do site publicado \`https://paraguaianmax.github.io/paraguay-ev-market/\`. O \`index.html\`, o \`css/style.css\`, o \`css/variant.css\` e o \`js/charts.js\` publicados são idênticos aos do repositório. Nada foi alterado, commitado ou publicado.
+> **Revisão com as melhorias aprovadas pelo Max (21/12/2026):** cores de contraste ajustadas (Bloco 3), favicon e imagem Open Graph novos. O layout editorial continua o mesmo. Quem aplica no repositório é o Roberval; nada foi alterado, commitado ou publicado por aqui.
+>
+> **Rascunho extraído** só para leitura do repositório \`ParaguaianMax/paraguay-ev-market\` (commit \`3768791\`, 17/12/2026 15:18, hora de Asunción) e do site publicado \`https://paraguaianmax.github.io/paraguay-ev-market/\`. O \`index.html\`, o \`css/style.css\`, o \`css/variant.css\` e o \`js/charts.js\` publicados são idênticos aos do repositório. Nada foi alterado, commitado ou publicado.
 >
 > Todos os valores abaixo foram observados no código. O que não existe no site está marcado como **não definido**. Os nomes de token são deste documento; entre parênteses vai a variável CSS de origem.
 
@@ -266,7 +268,22 @@ O sistema é plano. A profundidade vem de camadas tonais e de filetes, não de s
 - **Círculos e cápsulas:** marcador do mapa {rounded.circle}, interruptor {rounded.full} com botão redondo, amostra de linha da legenda de histórico {rounded.pill}.
 - **Amostras de legenda:** quadrado de 11px com raio {rounded.swatch}. O ponto da legenda da pizza é um quadrado de 0.7rem sem raio.
 - **Bordas:** 1px para contornos e filetes. A aba ativa tem sublinhado de 2px: na cor da tinta nas abas principais e em {colors.primary} na subnavegação. As notas têm barra esquerda de 2px na cor da tinta.
-- Não há logotipo em imagem: a marca é o texto "Paraguay <span>EV Market</span>" e o favicon está vazio (\`data:,\`).
+- Não há logotipo em imagem: a marca é o texto "Paraguay <span>EV Market</span>".
+
+**Favicon.** Hoje o site usa um favicon vazio (\`data:,\`). O favicon novo segue o padrão editorial:
+- Quadrado de papel {colors.canvas} com contorno de 2 unidades na cor da tinta {colors.ink} e cantos levemente arredondados (raio 6 em \`viewBox="0 0 64 64"\`).
+- Filete superior na cor da tinta, como o filete que abre os blocos do site.
+- Monograma "EV" geométrico: o **E** na tinta {colors.ink} e o **V** no verde BEV {colors.bev}, que liga o ícone aos eletrificados.
+- Arquivos: \`favicon.svg\`, \`favicon-32.png\` (32×32, cantos transparentes), \`favicon-180.png\` (180×180, apple-touch-icon, sem transparência) e \`favicon-512.png\` (512×512). Conferido em 16, 32 e 64 px sobre fundo claro e escuro de aba.
+- O contorno na cor da tinta some contra o fundo escuro da aba, mas o quadrado de papel continua separando o ícone.
+
+**Imagem Open Graph (1200×630).** \`og-image.png\`, para links compartilhados no WhatsApp, X e LinkedIn:
+- Fundo {colors.canvas} e filete superior de 6px na cor da tinta {colors.ink}.
+- Marca "Paraguay EV Market" e título "Mercado híbrido / eléctrico en Paraguay" (o h1 do site) em Source Serif 4, peso 600.
+- Subtítulo em Public Sans, na cor {colors.muted}, em espanhol: "Importaciones de híbridos y eléctricos frente al total y a ICE. Datos abiertos de la Aduana del Paraguay."
+- Faixa de seis partes iguais com as cores de motorização BEV, PHEV, REEV, HEV, mild e ICE, e a sigla embaixo no tom \`-ink\` de cada uma.
+- Rodapé discreto, separado por filete {colors.line}, na cor {colors.muted-2}: \`paraguaianmax.github.io/paraguay-ev-market\` e "Datos abiertos · Aduana de Paraguay".
+- Margens de 80px nas laterais e de cerca de 56 a 64px em cima e embaixo. Sem badges nem elementos decorativos.
 
 ## Motion & Micro-interaction
 
@@ -352,7 +369,7 @@ O sistema é plano. A profundidade vem de camadas tonais e de filetes, não de s
 
 ## Do's and Don'ts
 
-- **Use** os tons \`-ink\` para texto e números de motorização. Os tons de preenchimento de PHEV, REEV e mild têm contraste baixo sobre o papel claro (2.52, 1.90 e 2.36:1).
+- **Use** os tons \`-ink\` para texto e números de motorização. Os tons de preenchimento servem para áreas de gráfico, não para texto. Depois do ajuste de contraste, PHEV, REEV e mild ficam acima de 3:1 sobre o papel claro, mas ainda abaixo de 4.5:1.
 - **Use** a cor para dizer o que o dado é (motorização, alta ou baixa, status do carregador), e não para decorar. Assim a leitura dos gráficos continua consistente entre páginas.
 - **Use** filetes e camadas tonais para separar blocos, com o filete superior na cor da tinta para abrir um bloco. O site evita cartões com sombra.
 - **Use** {rounded.xs} em controles e painéis. Cantos muito arredondados quebrariam o ar de relatório.
@@ -367,24 +384,24 @@ O sistema é plano. A profundidade vem de camadas tonais e de filetes, não de s
 **Lacunas (não definido no site)**
 - Movimento reduzido (\`prefers-reduced-motion\`): não definido.
 - Estados desativado e de carregamento de botões: não definidos, além de "Cargando…" em texto.
-- Logotipo e favicon: não há logotipo, e o favicon está vazio.
+- Logotipo: não há logotipo em imagem; a marca é texto em serifa. O favicon novo está descrito em Shapes.
 - Escala formal de espaçamento: não definida. Os valores são avulsos.
 - \`--accent-wash\` e \`--gap\`: definidos, mas sem uso.
 - \`var(--ink)\`: usado na linha de total de grupo, mas não definido.
 - Peso 650: usado, mas não carregado.
 
-**Contraste medido (WCAG, razão real)**
-- Rótulos pequenos em {colors.muted-2} sobre {colors.canvas}: **3.53:1** no claro, abaixo de 4.5:1. Afeta rótulos de KPI, cabeçalhos de tabela e rótulos de filtro. No escuro, {colors.muted-2-dark} dá 4.80:1 sobre o fundo, mas **4.49:1** sobre {colors.surface-dark} e **4.15:1** sobre {colors.surface-2-dark}.
-- {colors.ok} sobre {colors.ok-wash} (etiqueta pública, claro): **4.47:1**, logo abaixo de 4.5:1.
-- Séries de gráfico no claro, contra o mínimo de 3:1 para elementos gráficos: PHEV {colors.phev} **2.52:1**, mild {colors.mild} **2.36:1**, REEV {colors.reev} **1.90:1**, sobre {colors.canvas}. HEV {colors.hev} fica em 3.88:1.
-- Rótulo branco dentro da fatia HEV da pizza (claro): **3.94:1**, com texto de 11 a 12px.
-- Bordas de controles e filetes: {colors.line} sobre {colors.canvas} fica em **1.27:1** no claro e **1.59:1** no escuro. As bordas dos campos são discretas.
+**Contraste após o ajuste aprovado (WCAG, razão real, calculada em Python)**
+- Rótulos pequenos em {colors.muted-2} (\`#726f68\`, antes \`#8a877e\`): **4.93:1** sobre {colors.canvas}, **5.01:1** sobre {colors.surface} e **4.64:1** sobre {colors.surface-2}. Antes eram 3.53, 3.59 e 3.32:1.
+- No escuro, {colors.muted-2-dark} (\`#8c8a82\`, antes \`#85827a\`): **5.33:1** sobre {colors.canvas-dark}, **4.99:1** sobre {colors.surface-dark} e **4.61:1** sobre {colors.surface-2-dark}. Antes eram 4.80, 4.49 e 4.15:1.
+- Etiqueta pública: {colors.ok} (\`#3e7a50\`, antes \`#3f7d52\`) sobre {colors.ok-wash}: **4.65:1** (antes 4.47:1). Também passa sobre {colors.canvas} (5.03:1) e {colors.surface} (5.12:1).
+- Rótulo branco dentro da fatia HEV: {colors.hev} (\`#b75c0e\`, antes \`#c8650f\`) com branco: **4.61:1** (antes 3.94:1). Como série sobre {colors.canvas}, fica em 4.53:1.
+- Séries de gráfico no claro, mínimo de 3:1: PHEV {colors.phev} (\`#749d26\`, antes \`#82b02a\`) **3.13:1**, REEV {colors.reev} (\`#8b982d\`, antes \`#b3c43a\`) **3.11:1** e mild {colors.mild} (\`#bf8525\`, antes \`#dd9a2b\`) **3.13:1**, sobre {colors.canvas}. Sobre {colors.surface}: 3.19, 3.17 e 3.18:1. Antes eram 2.52, 1.90 e 2.36:1. BEV fica em 5.34:1 e ICE em 5.47:1.
+- Separação entre séries (diferença CIE Lab, ΔE76): o par mais próximo continua sendo PHEV e REEV, que passou de 15.2 para 12.7, porque o site agrupa os dois como enchufáveis. HEV e mild passaram de 24.4 para 21.3. Os outros pares ficam acima de 30.
+- Ainda discretas, por serem decorativas: bordas de controles e filetes. {colors.line} sobre {colors.canvas} fica em **1.27:1** no claro e **1.59:1** no escuro.
 - Aprovados: texto {colors.ink} 17.12:1, {colors.muted} 7.56:1, {colors.primary} 8.00:1, {colors.danger} 5.38:1, e todos os tons \`-ink\` ficam acima de 4.5:1 sobre o fundo e sobre o próprio \`-wash\`. No escuro, todas as séries de gráfico passam de 3:1.
 
 **Perguntas para o Max**
-1. O DESIGN.md deve só registrar o site como está, ou também propor correções de contraste? Os casos são os rótulos {colors.muted-2}, as séries claras de PHEV, mild e REEV e o rótulo branco na fatia HEV.
-2. Os tons de preenchimento com baixo contraste no claro são aceitáveis porque a legenda e os rótulos repetem o nome da série, ou devem ser escurecidos?
-3. O site deve ganhar um logotipo ou favicon? Hoje a marca é só texto em serifa.
-4. As cores por rede de carregadores e por status do mapa devem entrar como parte da marca ou ficar como cores de dados internas?
-5. Vale definir uma regra de movimento reduzido e estados de botão, que hoje não existem?
-6. Depois da aprovação, o Roberval pode adicionar ao repositório a linha "Antes de criar ou alterar UI, leia DESIGN.md"? Hoje não existem \`AGENTS.md\` nem \`CLAUDE.md\`.
+1. Resolvidas: o Max aprovou as correções de contraste (aplicadas acima), o favicon e a imagem Open Graph.
+2. As cores por rede de carregadores e por status do mapa devem entrar como parte da marca ou ficar como cores de dados internas?
+3. Vale definir uma regra de movimento reduzido e estados de botão, que hoje não existem?
+4. Resolvida: o repositório já tem \`DESIGN.md\` e \`AGENTS.md\`, e o \`AGENTS.md\` manda ler o \`DESIGN.md\` antes de mexer na interface.

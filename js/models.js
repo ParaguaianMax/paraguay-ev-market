@@ -865,8 +865,20 @@
   }
 
 
+  function thSortHtml(key, label, cls, sort) {
+    const active = sort && sort.key === key;
+    const aria = active ? (sort.dir === "asc" ? "ascending" : "descending") : "none";
+    const ind = active ? (sort.dir === "asc" ? "↑" : "↓") : "↕";
+    const ariaLabel = esc(t("sort_col_aria", { col: label }));
+    return (
+      "<th" + (cls ? " class='" + cls + "'" : "") + " aria-sort='" + aria + "'>" +
+      "<button type='button' class='th-sort' data-sort-key='" + esc(key) + "' aria-label='" + ariaLabel + "'>" +
+      esc(label) + "<span class='sort-ind' aria-hidden='true'>" + ind + "</span></button></th>"
+    );
+  }
+
   /** One row per brand: BEV / PHEV / HEV / mild / ICE columns. % is of the cut total (opts.grand). */
-  function renderBrandColumnTable(el, brands, grandTotal) {
+  function renderBrandColumnTable(el, brands, grandTotal, sort) {
     const cols = [
       ["BEV", "BEV", "c-bev"],
       ["PHEV", "PHEV", "c-phev"],
@@ -877,10 +889,13 @@
     ];
     const grand = grandTotal || brands.reduce((a, b) => a + b.total, 0);
     let html =
-      '<div class="data-table-wrap"><table class="data brand-cols"><thead><tr><th>#</th><th>' +
-      t("models_col_brand") + "</th>" +
-      cols.map((c) => "<th class='num " + c[2] + "'>" + esc(c[1]) + "</th>").join("") +
-      "<th class='num'>" + t("total") + "</th><th class='num pct-col hide-phone'>" + t("mm_pct_total") + "</th></tr></thead><tbody>";
+      '<div class="data-table-wrap"><table class="data brand-cols"><thead><tr>' +
+      thSortHtml("rank", "#", "num", sort) +
+      thSortHtml("marca", t("models_col_brand"), "", sort) +
+      cols.map((c) => thSortHtml(c[0], c[1], "num " + c[2], sort)).join("") +
+      thSortHtml("total", t("total"), "num", sort) +
+      thSortHtml("pct", t("mm_pct_total"), "num pct-col hide-phone", sort) +
+      "</tr></thead><tbody>";
     brands.forEach((b, i) => {
       const cells = cols.map((c) => {
         const u = b.byPt[c[0]] || 0;
@@ -904,7 +919,7 @@
     }
     opts = opts || {};
     if (opts.columns) {
-      renderBrandColumnTable(el, brands, opts.grand);
+      renderBrandColumnTable(el, brands, opts.grand, opts.sort);
       return;
     }
     const showGroupTotals = !!opts.showGroupTotals;
@@ -985,17 +1000,16 @@
     // % = share of the whole period market (all powertrains), opts.grand.
     const grand = opts.grand || 0;
     const pctOf = (u) => (grand ? ((100 * u) / grand).toFixed(1) + "%" : "—");
-    const pctHead = grand ? "<th class='num pct-col'>" + t("mm_pct_total") + "</th>" : "";
+    const sort = opts.sort || null;
+    const pctHead = grand ? thSortHtml("pct", t("mm_pct_total"), "num pct-col", sort) : "";
     let html =
-      '<div class="data-table-wrap table-fit"><table class="data rank-models"><thead><tr><th>#</th><th>' +
-      t("models_col_brand") +
-      "</th><th>" +
-      t("models_col_model") +
-      "</th><th>" +
-      t("models_col_pt") +
-      "</th><th class='num'>" +
-      t("units") +
-      "</th>" + pctHead + "</tr></thead><tbody>";
+      '<div class="data-table-wrap table-fit"><table class="data rank-models"><thead><tr>' +
+      thSortHtml("rank", "#", "num", sort) +
+      thSortHtml("marca", t("models_col_brand"), "", sort) +
+      thSortHtml("modelo", t("models_col_model"), "", sort) +
+      thSortHtml("powertrain", t("models_col_pt"), "", sort) +
+      thSortHtml("units", t("units"), "num", sort) +
+      pctHead + "</tr></thead><tbody>";
     models.forEach((m, i) => {
       const pts = DISPLAY_POWERTRAINS.filter((pt) => (m.byPt[pt] || 0) > 0);
       const editions = m.editions;
@@ -1155,10 +1169,10 @@
     return (
       (global.PYEV && global.PYEV.colors && global.PYEV.colors()) || {
         BEV: "#0f7a3a",
-        PHEV: "#82b02a",
-        REEV: "#b3c43a",
-        HEV: "#c8650f",
-        OTHERS: "#dd9a2b",
+        PHEV: "#749d26",
+        REEV: "#8b982d",
+        HEV: "#b75c0e",
+        OTHERS: "#bf8525",
         ICE: "#6b6860",
       }
     );

@@ -164,12 +164,16 @@
     const t = P.t;
     const byPeriod = {};
     rows.forEach((r) => { byPeriod[r.period] = r; });
+    const hasReev = rows.some((r) => r.REEV != null);
     const sumOf = (periods) => {
-      const o = { BEV: 0, PHEV: 0, NONPLUG: 0, ICE: 0, TOTAL: 0 };
+      const o = { BEV: 0, PHEV: 0, REEV: 0, NONPLUG: 0, ICE: 0, TOTAL: 0 };
       periods.forEach((p) => {
         const r = byPeriod[p];
+        const reev = hasReev ? (Number(r.REEV) || 0) : 0;
+        const phev = hasReev ? Math.max(0, (Number(r.PHEV) || 0) - reev) : (Number(r.PHEV) || 0);
         o.BEV += Number(r.BEV) || 0;
-        o.PHEV += Number(r.PHEV) || 0;
+        o.PHEV += phev;
+        o.REEV += reev;
         o.NONPLUG += (Number(r.HEV) || 0) + (Number(r.OTHERS) || 0);
         o.ICE += Number(r.ICE) || 0;
         o.TOTAL += Number(r.TOTAL) || 0;
@@ -181,12 +185,20 @@
       const y = p.slice(0, 4);
       (years[y] = years[y] || []).push(p);
     });
-    const cats = [
-      ["BEV", "BEV", "c-bev"],
-      ["PHEV", "PHEV", "c-phev"],
-      ["NONPLUG", t("hl_nonplug"), "c-hev"],
-      ["ICE", t("hl_ice"), "c-ice"],
-    ];
+    const cats = hasReev
+      ? [
+          ["BEV", "BEV", "c-bev"],
+          ["PHEV", "PHEV", "c-phev"],
+          ["REEV", t("reev_col"), "c-reev"],
+          ["NONPLUG", t("hl_nonplug"), "c-hev"],
+          ["ICE", t("hl_ice"), "c-ice"],
+        ]
+      : [
+          ["BEV", "BEV", "c-bev"],
+          ["PHEV", "PHEV", "c-phev"],
+          ["NONPLUG", t("hl_nonplug"), "c-hev"],
+          ["ICE", t("hl_ice"), "c-ice"],
+        ];
     const noYoy = '<span class="yoy none">—</span>';
     const head = "<thead><tr>" +
       cats.map((c) => "<th class='num " + c[2] + "'>" + c[1] + "</th>").join("") +

@@ -2,10 +2,28 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../img/favicon-180.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title data-i18n="page_datos">Datos y método | Paraguay EV Market</title>
-  <meta name="description" content="Archivos, definiciones, fuente y fecha de corte de los datos del sitio." />
+  <title data-i18n="page_datos">Datos abiertos y metodología — Mercado EV Paraguay (Aduana y PlugShare)</title>
+  <meta name="description" content="Descarga los datos abiertos en CSV y JSON del mercado de autos eléctricos e híbridos en Paraguay (Aduana Nacional) y cargadores DC (PlugShare), con metodología completa." />
+  <link rel="canonical" href="https://paraguaianmax.github.io/paraguay-ev-market/pages/datos.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Paraguay EV Market" />
+  <meta property="og:locale" content="es_PY" />
+  <meta property="og:title" content="Datos abiertos y metodología — Mercado EV Paraguay (Aduana y PlugShare)" />
+  <meta property="og:description" content="Descarga los datos abiertos en CSV y JSON del mercado de autos eléctricos e híbridos en Paraguay (Aduana Nacional) y cargadores DC (PlugShare), con metodología completa." />
+  <meta property="og:url" content="https://paraguaianmax.github.io/paraguay-ev-market/pages/datos.html" />
+  <meta property="og:image" content="https://paraguaianmax.github.io/paraguay-ev-market/img/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Paraguay EV Market: mercado híbrido / eléctrico en Paraguay" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://paraguaianmax.github.io/paraguay-ev-market/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Paraguay EV Market: mercado híbrido / eléctrico en Paraguay" />
+  <meta name="twitter:title" content="Datos abiertos y metodología — Mercado EV Paraguay (Aduana y PlugShare)" />
+  <meta name="twitter:description" content="Descarga los datos abiertos en CSV y JSON del mercado de autos eléctricos e híbridos en Paraguay (Aduana Nacional) y cargadores DC (PlugShare), con metodología completa." />
   <meta name="theme-color" content="#fdfdfc" />
   <script>
   (function () {
@@ -44,14 +62,62 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="../css/style.css?v=20261203c" />
-  <link rel="stylesheet" href="../css/variant.css?v=20261203c" />
-  <script src="../js/i18n.js?v=20261203c" defer></script>
-  <script src="../js/i18n-variant.js?v=20261203c" defer></script>
-  <script src="../js/load-csv.js?v=20261203c" defer></script>
-  <script src="../js/charts.js?v=20261203c" defer></script>
-  <script src="../js/models.js?v=20261203c" defer></script>
-  <script src="../js/nuevos.js?v=20261203c" defer></script>
+  <link rel="stylesheet" href="../css/style.css?v=20261221a" />
+  <link rel="stylesheet" href="../css/variant.css?v=20261221a" />
+  <script src="../js/i18n.js?v=20261221a" defer></script>
+  <script src="../js/i18n-variant.js?v=20261221a" defer></script>
+  <script src="../js/load-csv.js?v=20261221a" defer></script>
+  <script src="../js/charts.js?v=20261221a" defer></script>
+  <script src="../js/models.js?v=20261221a" defer></script>
+  <script src="../js/nuevos.js?v=20261221a" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Datos abiertos del mercado de vehículos eléctricos e híbridos y cargadores DC en Paraguay",
+    "description": "Archivos CSV y JSON con importaciones mensuales de vehículos livianos en Paraguay por motorización (BEV, PHEV, REEV, HEV, mild, ICE), detalle por marca y modelo, e inventario de cargadores rápidos DC.",
+    "url": "https://paraguaianmax.github.io/paraguay-ev-market/pages/datos.html",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "temporalCoverage": "2022-01/2026-11",
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "Paraguay"
+    },
+    "creator": {
+      "@type": "Person",
+      "name": "ParaguaianMax",
+      "url": "https://github.com/ParaguaianMax"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/Paraguay.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/Paraguay_models.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/chargers-dc.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/historico/resumo_por_corte.csv"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://paraguaianmax.github.io/paraguay-ev-market/data/historico/pontos_por_corte.csv"
+      }
+    ]
+  }
+  </script>
 </head><body>
   <header class="site">
     <div class="wrap">
@@ -81,7 +147,7 @@
       <ul class="defs">
         <li><span data-i18n="datos_src_aduana">Vehículos: importaciones registradas por la Aduana Nacional del Paraguay.</span> <a href="https://datosabiertos.aduana.gov.py" rel="noopener">datosabiertos.aduana.gov.py</a></li>
         <li><b id="cutoff-text"></b></li>
-        <li data-i18n="datos_chargers_src">Cargadores: PlugShare, actualización 2 oct 2026.</li>
+        <li data-i18n="datos_chargers_src">Cargadores: PlugShare, actualización 17 dic 2026.</li>
         <li data-i18n="datos_src_hist">Historial de cargadores: informes periódicos publicados entre ene 2024 y mar 2025, más nuestros propios levantamientos con fecha.</li>
         <li data-i18n="datos_src_growth">Crecimiento de puntos de carga: la base es el informe de mar 2025, un levantamiento distinto del inventario actual, así que la comparación es aproximada. En «Público» cuenta solo las ubicaciones que el informe marcaba en funcionamiento; en «Público y restringido», todas las que listaba. Las próximas comparaciones usarán nuestros propios levantamientos.</li>
       </ul>
@@ -155,7 +221,11 @@
           if (!summary) {
             try {
               const res = await fetch("../data/summary.json", { cache: "no-cache" });
-              if (res.ok) summary = await res.json();
+              if (res.ok) {
+                summary = await res.json();
+                const chIso = (summary.chargers && summary.chargers.updated) || (summary.generated ? String(summary.generated).slice(0, 10) : "");
+                if (chIso && PYEV.setPlugshareDate) PYEV.setPlugshareDate(chIso);
+              }
             } catch (e) {}
           }
           if (allRows.length === 0) allRows = await PYEV.loadParaguay();
