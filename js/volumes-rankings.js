@@ -505,9 +505,12 @@
         const q = new URLSearchParams();
         if (mode !== "ytd") q.set("periodo", mode);
         if (mode === "month" && selectedMonthPeriod()) {
-          const latestM = monthSel && monthSel.options.length ? (monthYearSel.options[0].value + "-" + monthSel.options[0].value) : "";
+          // Default month = latest available period (last option of the last year).
+          const yOpts = monthYearSel ? monthYearSel.options : [];
+          const mOpts = monthSel ? monthSel.options : [];
+          const latestM = yOpts.length && mOpts.length ? (yOpts[yOpts.length - 1].value + "-" + mOpts[mOpts.length - 1].value) : "";
           if (selectedMonthPeriod() !== latestM) q.set("mes", selectedMonthPeriod());
-        } else if (yearSel && yearSel.value && yearSel.options.length && yearSel.value !== yearSel.options[0].value) {
+        } else if (yearSel && yearSel.value && yearSel.options.length && yearSel.value !== yearSel.options[yearSel.options.length - 1].value) {
           q.set("anio", yearSel.value);
         }
         if (condMode === "all") q.set("corte", "all");
