@@ -78,7 +78,7 @@
   <script src="js/i18n-variant.js?v=20261221a" defer></script>
 <script src="js/load-csv.js?v=20261221a" defer></script>
   <script src="js/charts.js?v=20261221a" defer></script>
-  <script src="js/nuevos.js?v=20261221a" defer></script>
+  <script src="js/nuevos.js?v=20270101a" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -262,12 +262,12 @@
       const pieCut = document.getElementById("home-pie-cut");
       const periodNote = document.getElementById("home-period-note");
       let S = null;
+      let homeHev = false;
       let mode = "ytd"; // "ytd" (default) | "month" = latest month vs the previous one
       try {
         const qp = new URLSearchParams(location.search);
         if (qp.get("periodo") === "month") mode = "month";
-        if (qp.get("hev") === "1") localStorage.setItem("pyev-home-bp-hev", "1");
-        else if (qp.get("hev") === "0") localStorage.removeItem("pyev-home-bp-hev");
+        homeHev = qp.get("hev") === "1";
       } catch (e) {}
       function syncHomeUrl() {
         try {
@@ -301,16 +301,12 @@
         ).join("");
       }
 
-      const BP_HEV_KEY = "pyev-home-bp-hev";
       function bpHev() {
-        try { return localStorage.getItem(BP_HEV_KEY) === "1"; } catch (e) { return false; }
+        return homeHev;
       }
       document.querySelectorAll("[data-bp-hev]").forEach((b) => {
         b.addEventListener("click", () => {
-          try {
-            if (b.dataset.bpHev === "1") localStorage.setItem(BP_HEV_KEY, "1");
-            else localStorage.removeItem(BP_HEV_KEY);
-          } catch (e) {}
+          homeHev = b.dataset.bpHev === "1";
           draw();
         });
       });
@@ -474,11 +470,9 @@
         const year = S && S.cutoff ? "&anio=" + String(S.cutoff).slice(0, 4) : "";
         const mw = mode === "month" && S ? monthWindow(S.conditions[condKey()]) : null;
         document.querySelectorAll("[data-rank-link]").forEach((a) => {
-          a.setAttribute("href", "pages/marcas.html?periodo=" + (mw ? "month" : "ytd") + year + "&pt=" + a.dataset.rankLink + "#modelos");
-          a.onclick = () => {
-            // Marcas y modelos opens its month picker on the month saved for the session.
-            if (mw) { try { sessionStorage.setItem("pyev-vol-period-month", mw.period); } catch (e) {} }
-          };
+          const period = mw ? "&mes=" + encodeURIComponent(mw.period) : year;
+          const cut = condKey() === "all" ? "&corte=all" : "";
+          a.setAttribute("href", "pages/marcas.html?periodo=" + (mw ? "month" : "ytd") + period + "&pt=" + a.dataset.rankLink + cut + "#modelos");
         });
       }
 

@@ -4,7 +4,7 @@
  * Powertrain chips (multi-select): Todos | BEV | PHEV | non-plug-in (HEV + mild).
  * Todos = every powertrain in the ranking. Specific chips are a union and
  * never include ICE. Turning the last specific chip off returns to Todos.
- * Period (month | year | YTD) lives in sessionStorage: a new visit opens on
+ * Period (month | year | YTD) comes from the URL: a clean URL opens on
  * YTD of the latest year. Links can set it with ?periodo=ytd&anio=YYYY&pt=bev.
  * % columns (brands and models) = share of the current cut: period + condition
  * toggle + powertrain chips. Top 20 / Todas, brand picks and search never change it.
@@ -14,7 +14,7 @@
  * model only with the same powertrain); the Modelos checklist lists base
  * models and picking one includes all its powertrains.
  * Condición chips: Todos | Nuevo | Usado (hidden until CSV has condicion).
- * Aligns with site-wide 0 km filter (localStorage pyev-vehicles-all).
+ * Aligns with site-wide 0 km filter, initialized from the URL.
  * Model editions: on when rows carry `edicion` (monthly CSV, or joined
  * onto the assembled file). Blank edicion is the "no edition" bucket.
  * Expanded lines show trim, units, and that edition's share of the row.
@@ -43,31 +43,16 @@
     return global.PYEV && global.PYEV.t ? global.PYEV.t(k, vars) : k;
   }
 
+  // Filter state belongs to the current page and is initialized from its URL.
+  const filterState = Object.create(null);
   function lsGet(k) {
-    try {
-      return localStorage.getItem(k) || "";
-    } catch (e) {
-      return "";
-    }
+    return filterState[k] || "";
   }
   function lsSet(k, v) {
-    try {
-      localStorage.setItem(k, v);
-    } catch (e) {}
+    filterState[k] = String(v == null ? "" : v);
   }
-  // Period choice is per visit (sessionStorage), so a fresh visit starts on YTD.
-  function ssGet(k) {
-    try {
-      return sessionStorage.getItem(k) || "";
-    } catch (e) {
-      return "";
-    }
-  }
-  function ssSet(k, v) {
-    try {
-      sessionStorage.setItem(k, v);
-    } catch (e) {}
-  }
+  const ssGet = lsGet;
+  const ssSet = lsSet;
 
   /** ?periodo=month|year|ytd&mes=YYYY-MM&anio=YYYY&corte=all|nuevo|usado&pt=bev,plugin,hev&q=...&top=all */
   function applyUrlScope(searchInput) {

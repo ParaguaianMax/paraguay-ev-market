@@ -1,11 +1,14 @@
 /**
  * Site-wide 0 km filter for Vehículos tabs.
  * OFF (default) → only condicion=nuevo (from models CSV). ON → all (Paraguay.csv aggregate).
- * Persists in localStorage and syncs with Volúmenes condición chips.
+ * Initialized from the URL and synced with Volúmenes condición chips.
  */
 (function (global) {
-  const KEY = "pyev-vehicles-all";
-  const COND_KEY = "pyev-vol-cond-mode";
+  let allVehicles = false;
+  try {
+    const initial = (new URLSearchParams(location.search).get("corte") || "").toLowerCase();
+    allVehicles = ["all", "todos", "usado"].includes(initial);
+  } catch (e) {}
   const IMPORTS_BANNER = {
     es: "Todas las importaciones de vehículos, incluyendo nuevos y usados.",
     pt: "Todas as importações de veículos, incluindo novos e usados.",
@@ -17,11 +20,7 @@
   }
 
   function isAllVehicles() {
-    try {
-      return localStorage.getItem(KEY) === "1";
-    } catch (e) {
-      return false;
-    }
+    return allVehicles;
   }
 
   // Compatibility API: callers historically ask whether the 0 km-only filter is on.
@@ -32,18 +31,7 @@
   function setAllVehicles(on, opts) {
     opts = opts || {};
     const next = !!on;
-    try {
-      localStorage.setItem(KEY, next ? "1" : "0");
-    } catch (e) {}
-    // Align Volúmenes local cond chip with global toggle
-    try {
-      if (next) {
-        const cur = localStorage.getItem(COND_KEY);
-        if (cur === "nuevo") localStorage.setItem(COND_KEY, "all");
-      } else {
-        localStorage.setItem(COND_KEY, "nuevo");
-      }
-    } catch (e) {}
+    allVehicles = next;
     syncToggleUI();
     if (!opts.silent) {
       // Event detail remains the historical "0 km only" boolean for consumers.
@@ -179,6 +167,7 @@
       const q = new URLSearchParams(location.search);
       const c = (q.get("corte") || "").toLowerCase();
       if (c === "all" || c === "todos") setAllVehicles(true, { silent: true });
+      else if (c === "usado") setAllVehicles(true, { silent: true });
       else if (c === "0km" || c === "nuevo") setAllVehicles(false, { silent: true });
     } catch (e) {}
   }

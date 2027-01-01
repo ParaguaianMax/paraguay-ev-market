@@ -97,7 +97,7 @@
   // "ativo" (open and working); "all" = the whole inventory. Every status value
   // a público row can carry is mapped explicitly; anything else (restrito,
   // residencial/privado, unknown values) only appears in "all".
-  const ACCESS_MODE_KEY = "pyev-chargers-access";
+  let accessMode = "public";
   const PUBLIC_STATUS = {
     "ativo": true,
     "em manutenção": false,
@@ -116,10 +116,10 @@
     return list.filter(isPublicOpen);
   }
   function getAccessMode() {
-    try { return normMode(localStorage.getItem(ACCESS_MODE_KEY)); } catch (e) { return "public"; }
+    return accessMode;
   }
   function setAccessMode(m) {
-    try { localStorage.setItem(ACCESS_MODE_KEY, normMode(m)); } catch (e) {}
+    accessMode = normMode(m);
   }
 
   // Unit words for the tap readout under each chart (js/chart-click.js).
