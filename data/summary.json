@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-30T20:43:45-03:00",
+ "generated": "2027-01-02T13:53:20-03:00",
  "cutoff": "2026-11",
  "conditions": {
   "nuevo": {
    "ytd": {
-    "BEV": 1625,
+    "BEV": 1599,
     "PHEV": 3301,
     "HEV": 4814,
     "OTHERS": 22,
-    "ICE": 40144,
-    "TOTAL": 49906,
+    "ICE": 38593,
+    "TOTAL": 48329,
     "months": [
      "2026-01",
      "2026-02",
@@ -25,12 +25,12 @@
     ]
    },
    "prev": {
-    "BEV": 624,
-    "PHEV": 954,
-    "HEV": 1735,
+    "BEV": 621,
+    "PHEV": 959,
+    "HEV": 1731,
     "OTHERS": 26,
-    "ICE": 30498,
-    "TOTAL": 33837,
+    "ICE": 28862,
+    "TOTAL": 32199,
     "months": [
      "2025-01",
      "2025-02",
@@ -46,12 +46,12 @@
     ]
    },
    "last12": {
-    "BEV": 1714,
+    "BEV": 1686,
     "PHEV": 3453,
     "HEV": 5124,
     "OTHERS": 22,
-    "ICE": 43182,
-    "TOTAL": 53495,
+    "ICE": 41454,
+    "TOTAL": 51739,
     "months": [
      "2025-12",
      "2026-01",
@@ -68,12 +68,12 @@
     ]
    },
    "prev12": {
-    "BEV": 766,
-    "PHEV": 1018,
-    "HEV": 1835,
+    "BEV": 763,
+    "PHEV": 1023,
+    "HEV": 1831,
     "OTHERS": 26,
-    "ICE": 34107,
-    "TOTAL": 37752,
+    "ICE": 32330,
+    "TOTAL": 35973,
     "months": [
      "2024-12",
      "2025-01",
@@ -92,59 +92,59 @@
    "monthly": [
     {
      "period": "2025-12",
-     "BEV": 89,
+     "BEV": 87,
      "PHEV": 152,
      "HEV": 310,
      "OTHERS": 0,
-     "TOTAL": 3589
+     "TOTAL": 3410
     },
     {
      "period": "2026-01",
-     "BEV": 36,
+     "BEV": 34,
      "PHEV": 204,
      "HEV": 238,
      "OTHERS": 0,
-     "TOTAL": 2933
+     "TOTAL": 2811
     },
     {
      "period": "2026-02",
-     "BEV": 111,
+     "BEV": 109,
      "PHEV": 129,
      "HEV": 237,
      "OTHERS": 0,
-     "TOTAL": 3480
+     "TOTAL": 3322
     },
     {
      "period": "2026-03",
-     "BEV": 145,
+     "BEV": 137,
      "PHEV": 292,
      "HEV": 342,
      "OTHERS": 1,
-     "TOTAL": 4153
+     "TOTAL": 4037
     },
     {
      "period": "2026-04",
-     "BEV": 83,
+     "BEV": 82,
      "PHEV": 281,
      "HEV": 385,
      "OTHERS": 1,
-     "TOTAL": 4629
+     "TOTAL": 4381
     },
     {
      "period": "2026-05",
-     "BEV": 146,
+     "BEV": 145,
      "PHEV": 187,
      "HEV": 466,
      "OTHERS": 1,
-     "TOTAL": 4113
+     "TOTAL": 4015
     },
     {
      "period": "2026-06",
-     "BEV": 101,
+     "BEV": 97,
      "PHEV": 83,
      "HEV": 542,
      "OTHERS": 1,
-     "TOTAL": 4253
+     "TOTAL": 4078
     },
     {
      "period": "2026-07",
@@ -152,7 +152,7 @@
      "PHEV": 231,
      "HEV": 418,
      "OTHERS": 6,
-     "TOTAL": 5199
+     "TOTAL": 4935
     },
     {
      "period": "2026-08",
@@ -160,23 +160,23 @@
      "PHEV": 616,
      "HEV": 583,
      "OTHERS": 3,
-     "TOTAL": 4978
+     "TOTAL": 4932
     },
     {
      "period": "2026-09",
-     "BEV": 280,
+     "BEV": 278,
      "PHEV": 465,
      "HEV": 426,
      "OTHERS": 5,
-     "TOTAL": 5337
+     "TOTAL": 5261
     },
     {
      "period": "2026-10",
-     "BEV": 217,
+     "BEV": 211,
      "PHEV": 357,
      "HEV": 543,
      "OTHERS": 4,
-     "TOTAL": 5859
+     "TOTAL": 5689
     },
     {
      "period": "2026-11",
@@ -184,7 +184,7 @@
      "PHEV": 456,
      "HEV": 634,
      "OTHERS": 0,
-     "TOTAL": 4972
+     "TOTAL": 4868
     }
    ],
    "top": {
@@ -303,12 +303,12 @@
   },
   "all": {
    "ytd": {
-    "BEV": 1644,
+    "BEV": 1618,
     "PHEV": 3307,
-    "HEV": 5301,
+    "HEV": 5309,
     "OTHERS": 23,
-    "ICE": 98295,
-    "TOTAL": 108570,
+    "ICE": 95618,
+    "TOTAL": 105875,
     "months": [
      "2026-01",
      "2026-02",
@@ -324,12 +324,12 @@
     ]
    },
    "prev": {
-    "BEV": 633,
-    "PHEV": 964,
-    "HEV": 1862,
+    "BEV": 630,
+    "PHEV": 969,
+    "HEV": 1875,
     "OTHERS": 27,
-    "ICE": 81603,
-    "TOTAL": 85089,
+    "ICE": 78778,
+    "TOTAL": 82279,
     "months": [
      "2025-01",
      "2025-02",
@@ -345,12 +345,12 @@
     ]
    },
    "last12": {
-    "BEV": 1734,
+    "BEV": 1706,
     "PHEV": 3460,
-    "HEV": 5637,
+    "HEV": 5647,
     "OTHERS": 23,
-    "ICE": 106903,
-    "TOTAL": 117757,
+    "ICE": 103918,
+    "TOTAL": 114754,
     "months": [
      "2025-12",
      "2026-01",
@@ -367,12 +367,12 @@
     ]
    },
    "prev12": {
-    "BEV": 776,
-    "PHEV": 1030,
-    "HEV": 1969,
+    "BEV": 773,
+    "PHEV": 1035,
+    "HEV": 1984,
     "OTHERS": 27,
-    "ICE": 89210,
-    "TOTAL": 93012,
+    "ICE": 86131,
+    "TOTAL": 89950,
     "months": [
      "2024-12",
      "2025-01",
@@ -391,67 +391,67 @@
    "monthly": [
     {
      "period": "2025-12",
-     "BEV": 90,
+     "BEV": 88,
      "PHEV": 153,
-     "HEV": 336,
+     "HEV": 338,
      "OTHERS": 0,
-     "TOTAL": 9187
+     "TOTAL": 8879
     },
     {
      "period": "2026-01",
-     "BEV": 36,
+     "BEV": 34,
      "PHEV": 204,
-     "HEV": 251,
+     "HEV": 253,
      "OTHERS": 0,
-     "TOTAL": 7587
+     "TOTAL": 7366
     },
     {
      "period": "2026-02",
-     "BEV": 111,
+     "BEV": 109,
      "PHEV": 130,
      "HEV": 260,
      "OTHERS": 0,
-     "TOTAL": 8183
+     "TOTAL": 7922
     },
     {
      "period": "2026-03",
-     "BEV": 145,
+     "BEV": 137,
      "PHEV": 293,
-     "HEV": 380,
+     "HEV": 381,
      "OTHERS": 1,
-     "TOTAL": 10394
+     "TOTAL": 10155
     },
     {
      "period": "2026-04",
-     "BEV": 83,
+     "BEV": 82,
      "PHEV": 282,
      "HEV": 442,
      "OTHERS": 1,
-     "TOTAL": 10149
+     "TOTAL": 9796
     },
     {
      "period": "2026-05",
-     "BEV": 151,
+     "BEV": 150,
      "PHEV": 187,
      "HEV": 508,
      "OTHERS": 1,
-     "TOTAL": 10005
+     "TOTAL": 9810
     },
     {
      "period": "2026-06",
-     "BEV": 101,
+     "BEV": 97,
      "PHEV": 84,
      "HEV": 571,
      "OTHERS": 1,
-     "TOTAL": 9792
+     "TOTAL": 9493
     },
     {
      "period": "2026-07",
      "BEV": 190,
      "PHEV": 231,
-     "HEV": 451,
+     "HEV": 455,
      "OTHERS": 6,
-     "TOTAL": 11037
+     "TOTAL": 10678
     },
     {
      "period": "2026-08",
@@ -459,31 +459,31 @@
      "PHEV": 616,
      "HEV": 598,
      "OTHERS": 3,
-     "TOTAL": 8426
+     "TOTAL": 8327
     },
     {
      "period": "2026-09",
-     "BEV": 284,
+     "BEV": 282,
      "PHEV": 466,
      "HEV": 483,
      "OTHERS": 5,
-     "TOTAL": 10559
+     "TOTAL": 10398
     },
     {
      "period": "2026-10",
-     "BEV": 219,
+     "BEV": 213,
      "PHEV": 357,
      "HEV": 611,
      "OTHERS": 5,
-     "TOTAL": 12165
+     "TOTAL": 11877
     },
     {
      "period": "2026-11",
      "BEV": 168,
      "PHEV": 457,
-     "HEV": 746,
+     "HEV": 747,
      "OTHERS": 0,
-     "TOTAL": 10273
+     "TOTAL": 10053
     }
    ],
    "top": {
@@ -613,11 +613,17 @@
   }
  },
  "reev_models": [
+  "ARCFOX ALPHA S5",
+  "ARCFOX ALPHA T5",
   "AVATR 07",
   "BAIC BJ60E",
   "CHANGAN DEEPAL S05",
   "CHANGAN DEEPAL S07",
   "CHANGAN HUNTER REEV",
+  "DEEPAL S05",
+  "DEEPAL S07",
+  "GAC AION I60 ADVANCED",
+  "GAC I60",
   "ICAUR 03T COMFORT",
   "ICAUR 03T LUXURY",
   "ICAUR V27",
@@ -625,6 +631,7 @@
   "LEAPMOTOR C11 REEV 300 SMART",
   "LEAPMOTOR C16 REEV 200",
   "LEAPMOTOR C16 REEV 200 PREMIUM",
+  "LI AUTO L9 PRO",
   "ROX 01"
  ]
 }
